@@ -1,4 +1,4 @@
-# Raumplaner Web-App
+# Roome - Raumplaner Web-App
 
 Eine kleine Web-Anwendung, um Räume zu verwalten und später per Drag & Drop zu planen.  
 Gebaut mit **Laravel 11 + Vue 3 + Inertia.js**.

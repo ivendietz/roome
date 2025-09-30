@@ -85,3 +85,16 @@ roome/                     # Root-Verzeichnis des Projekts
 ## 🔥 Entwicklung
 - App läuft unter: http://127.0.0.1:8000
 - Änderungen an Vue-Komponenten werden automatisch per Vite aktualisiert.
+
+## 🛠 Empfohlene VSCode Plugins
+
+Für eine bessere Entwicklungserfahrung mit Laravel + Vue + Inertia.js + TailwindCSS empfehlen wir folgende Plugins:
+
+| Plugin | Funktion |
+|--------|----------|
+| **PHP Intelephense** | IntelliSense, Autocompletion und Linting für PHP |
+| **Volar** | Vue 3 + TypeScript Unterstützung inkl. Syntax Highlighting und IntelliSense |
+| **Tailwind CSS IntelliSense** | Autocomplete und Vorschau für Tailwind-Klassen |
+| **ESLint** | Linting für JavaScript/TypeScript |
+| **Prettier - Code Formatter** | Automatisches Formatieren des Codes |
+| **GitLens** | Git-Historie, Blame-Infos und Versionierung direkt in VSCode |

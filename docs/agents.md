@@ -60,6 +60,9 @@ Dieses Dokument richtet sich an Entwickler, die am Raumplaner arbeiten. Es enth�
 - `npm-run-all` ^4.1.5 → Parallel/Sequenzielles NPM Script Management
 - `concurrently` ^9.0.1 → Parallel Commands
 - `axios` ^1.11.0 → HTTP Requests
+- `typescript` ^5.9.2 → TypeScript Compiler
+- `@types/node` ^24.6.0 → Node.js Typdefinitionen für TypeScript
+
 
 ---
 

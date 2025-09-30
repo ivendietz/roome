@@ -65,7 +65,7 @@ roome/                     # Root-Verzeichnis des Projekts
 │  ├─ css/
 │  │  └─ app.css
 │  ├─ js/
-│  │  ├─ app.js            # Inertia + Vue Bootstrap
+│  │  ├─ app.ts            # Inertia + Vue Bootstrap
 │  │  └─ Pages/            # Vue Komponenten (Inertia Seiten)
 │  │      └─ Welcome.vue
 │  └─ views/

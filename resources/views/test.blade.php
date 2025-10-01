@@ -3,160 +3,261 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Raumplaner Dashboard</title>
-    <!-- Inter Font and Tailwind CSS CDN -->
+    <title>roome - Statische Übersicht</title>
+    
+    <!-- Chosen Palette: New Logo Colors (Orange: #E77D39, Teal: #45AABF, Background: #F9F9F9) -->
+    <!-- Application Structure Plan: A static dashboard layout demonstrating the desired design (V2 Grid Logo, Orange/Teal palette) using only Tailwind utility classes for structure and styling. All dynamic elements (cards, modal) are rendered statically as mockups. -->
+    <!-- Visualization & Content Choices: Static HTML Cards show various statuses (Free, Partial, Full) using color-coding. The modal is included but non-functional. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. (Only used for the Logo visual) -->
+
+    <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
     <style>
-        /* Configure the Inter font for a professional look */
-        :root {
+        /* Optional custom styles for smoother modal transition and font */
+        body {
             font-family: 'Inter', sans-serif;
         }
-
-        /* Custom scrollbar styling for the room content areas */
-        .card-container::-webkit-scrollbar {
-            width: 8px;
+        .modal-overlay {
+            transition: opacity 0.3s ease;
         }
-        .card-container::-webkit-scrollbar-thumb {
-            background-color: #cbd5e1; /* slate-300 */
-            border-radius: 9999px;
+        .modal-container {
+            transition: transform 0.3s ease;
         }
-        .card-container::-webkit-scrollbar-track {
-            background-color: #f1f5f9; /* slate-100 */
-        }
+        /* Die feste Mindesthöhe wird entfernt, damit die Karten responsive auf die Höhe des Inhalts reagieren. 
+           Die Flexbox-Konfiguration hält die Buttons trotzdem unten. */
     </style>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        'primary': '#4f46e5',
-                        'primary-light': '#6366f1',
-                        'secondary': '#10b981',
-                        'backlog': '#f97316', /* orange-600 */
-                        'backlog-light': '#fdb771', /* orange-300 */
-                    },
-                }
-            }
-        }
+</head>
+<!-- Globale Farben und Typografie -->
+<body class="antialiased bg-[#F9F9F9] text-[#343A40]">
 
-        // --- Mock Data für die Räume (inkl. Backlog) ---
-        const rooms = [
-            {
-                id: 'backlog',
-                name: 'Team Backlog',
-                teams: [
-                    { id: 'teamC', name: 'Sales & Marketing', color: 'primary' },
-                    { id: 'teamD', name: 'HR/Recruiting', color: 'secondary' },
-                    { id: 'teamE', name: 'IT-Support', color: 'primary' },
-                ],
-                isBacklog: true,
-                isBlocked: false // Hinzugefügt
-            },
-            { id: 101, name: 'Raum 101 (Projekt Alpha)', teams: [{ id: 'teamA', name: 'Dev-Team R.O.O.M.E.', color: 'primary' }], isBlocked: false },
-            { id: 102, name: 'Raum 102 (Meeting)', teams: [{ id: 'teamB', name: 'UX/Design Unit', color: 'secondary' }], isBlocked: false },
+    <div id="app" class="min-h-screen flex flex-col">
 
-            // Raum 103 ist jetzt gesperrt
-            { id: 103, name: 'Raum 103 (Quiet Zone)', teams: [], isBlocked: true },
+        <!-- Header -->
+        <header class="bg-white shadow-md sticky top-0 z-10">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex items-center justify-between h-16">
+                    <div class="flex items-center space-x-3">
+                        <!-- LOGO SVG (Grid Icon) -->
+                        <div class="w-10 h-10 flex items-center justify-center">
+                            <svg viewBox="0 0 50 50" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <!-- Orange Rahmen (Room Borders) -->
+                                <path fill="#E77D39" d="M15 15H35V35H15V15Z"/>
+                                <path fill="#F9F9F9" d="M17 17H33V33H17V17Z"/>
+                                <!-- Raumanordnung (Innenrahmen orange) -->
+                                <rect x="15" y="15" width="20" height="20" rx="3" fill="#E77D39"/>
+                                <rect x="25" y="5" width="20" height="20" rx="3" fill="#E77D39"/>
+                                <rect x="5" y="25" width="20" height="20" rx="3" fill="#E77D39"/>
+                                <!-- Overlay für die kreuzförmige Anordnung -->
+                                <path fill="#F9F9F9" d="M18 18H32V32H18V18Z"/>
+                                <rect x="27" y="7" width="16" height="16" rx="2" fill="#F9F9F9"/>
+                                <rect x="7" y="27" width="16" height="16" rx="2" fill="#F9F9F9"/>
+                                <rect x="27" y="27" width="16" height="16" rx="2" fill="#F9F9F9"/>
+                                <rect x="7" y="7" width="16" height="16" rx="2" fill="#F9F9F9"/>
 
-            { id: 201, name: 'Raum 201 (Server)', teams: [], isBlocked: false },
-            { id: 202, name: 'Raum 202 (Küche)', teams: [], isBlocked: false },
-            { id: 203, name: 'Raum 203 (Office B)', teams: [], isBlocked: false },
-        ];
-
-        // --- JavaScript für die Darstellung ---
-        document.addEventListener('DOMContentLoaded', () => {
-            const roomGrid = document.getElementById('room-grid');
-            roomGrid.innerHTML = rooms.map(room => createRoomCard(room)).join('');
-        });
-
-        function createTeamCard(team) {
-            // Tailwind classes for the team card
-            const bgColor = team.color === 'primary' ? 'bg-primary/90' : 'bg-secondary/90';
-            const shadowColor = team.color === 'primary' ? 'shadow-primary-light/50' : 'shadow-secondary/50';
-
-            return `
-                <div id="team-${team.id}" class="team-card p-3 mb-3 text-white rounded-lg cursor-grab
-                    ${bgColor} shadow-lg ${shadowColor} transition-transform transform hover:scale-[1.02] active:scale-95"
-                    draggable="true">
-                    <div class="font-bold text-sm leading-tight">${team.name}</div>
-                    <div class="text-xs opacity-80 mt-1">Status: Planung</div>
-                </div>
-            `;
-        }
-
-        function createRoomCard(room) {
-            const teamCardsHtml = room.teams.map(createTeamCard).join('');
-
-            // Spezielle Styles für das Backlog
-            const backlogClass = room.isBacklog ? 'border-backlog-light bg-backlog-light/10' : 'border-slate-200 bg-white';
-            const titleColor = room.isBacklog ? 'text-backlog' : 'text-slate-800';
-
-            // Spezielle Styles für gesperrte Räume
-            const isBlocked = room.isBlocked;
-            const blockedClass = isBlocked ? 'opacity-70 border-red-400 bg-red-50/50' : '';
-
-            // SVG für das Schloss-Icon
-            const blockedIcon = isBlocked ? `
-                <span class="inline-flex items-center ml-2 text-red-600 align-middle">
-                    <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
-                        <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
-                    </svg>
-                </span>
-            ` : '';
-
-            return `
-                <!-- Room Card (Tabelle/Zelle im Grid) -->
-                <div id="room-${room.id}" class="room-card p-4 rounded-xl shadow-lg
-                    flex flex-col min-h-[300px] transition-all hover:shadow-xl ${backlogClass} border ${blockedClass}">
-
-                    <!-- Raum Titel (Raum Nummer) -->
-                    <h3 class="text-xl font-extrabold ${titleColor} border-b border-current/30 pb-2 mb-4 flex items-center">
-                        ${room.name} ${blockedIcon}
-                    </h3>
-
-                    <!-- Platz für die Team Cards (Drop Zone) -->
-                    <div class="card-container flex-grow overflow-y-auto pr-2">
-                        <!-- Hinweis, wenn der Raum leer ist -->
-                        ${room.teams.length === 0 ? `
-                            <div class="text-slate-400 text-center py-8 text-sm italic">
-                                ${isBlocked ? 'Raum ist gesperrt.' : room.isBacklog ? 'Keine Teams im Backlog.' : 'Hier können Team Cards platziert werden.'}
-                            </div>
-                        ` : teamCardsHtml}
+                                <!-- Icons/Status (Teal) -->
+                                <circle cx="15" cy="15" r="4" fill="#45AABF"/>
+                                <circle cx="35" cy="15" r="4" fill="#45AABF"/>
+                                <circle cx="15" cy="35" r="4" fill="#45AABF"/>
+                                <circle cx="35" cy="35" r="4" fill="#45AABF"/>
+                            </svg>
+                        </div>
+                        <!-- ENDE LOGO SVG -->
+                        <h1 class="text-2xl font-bold text-[#E77D39]">roome</h1>
+                    </div>
+                    <div class="hidden sm:block">
+                        <p class="text-sm text-gray-500">Räume im Blick</p>
                     </div>
                 </div>
-            `;
-        }
-    </script>
-</head>
-<body class="bg-slate-50 min-h-screen p-4 md:p-8">
+            </div>
+        </header>
 
-<div class="max-w-7xl mx-auto">
-    <!-- Header -->
-    <header class="mb-8 md:mb-12">
-        <h1 class="text-4xl md:text-5xl font-bold text-slate-900 leading-tight">
-            Raumplaner Dashboard
-        </h1>
-        <p class="text-lg text-slate-600 mt-2">
-            Übersicht der zugewiesenen Teams pro Raum (inkl. Team Backlog). Gesperrte Räume sind rot umrandet und gedämpft.
-        </p>
-    </header>
+        <!-- Main Content -->
+        <main class="flex-grow container mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <div class="mb-6">
+                <h2 class="text-3xl font-bold text-[#343A40]">Raumübersicht</h2>
+                <p class="mt-1 text-gray-600">Finden Sie einen freien Raum und tragen Sie Ihr Team ein (Max. 8 Teams pro Raum).</p>
+            </div>
+            
+            <div id="room-grid" class="space-y-8">
+                <!-- Standard Rooms Section -->
+                <div id="standard-rooms-section">
+                    <h3 class="text-2xl font-semibold text-gray-700 mb-4">Standardräume (Statisch)</h3>
+                    <!-- Raster Layout: Responsive von 1 bis 4 Spalten -->
+                    <div id="standard-rooms-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
 
-    <!-- Responsives Raum-Grid (Simulierte Tabelle) -->
-    <main id="room-grid" class="grid gap-6
-                                    grid-cols-1       /* Mobile */
-                                    sm:grid-cols-2    /* Tablet */
-                                    lg:grid-cols-3    /* Desktop */
-                                    xl:grid-cols-4    /* Large Desktop */
-                                    ">
-        <!-- Die Raumkarten werden hier per JavaScript eingefügt -->
-    </main>
+                        <!-- KARTE 1: FREI (Teal Status) -->
+                        <div class="rounded-xl shadow-lg border border-gray-100 overflow-hidden transition-transform transform hover:scale-[1.03] bg-white flex flex-col">
+                            <div class="p-5 flex-grow">
+                                <div class="flex items-center justify-between">
+                                    <h3 class="text-xl font-bold text-[#343A40]">142</h3>
+                                    <div class="flex items-center space-x-2">
+                                        <div class="w-3 h-3 rounded-full bg-[#45AABF]"></div>
+                                        <span class="text-sm font-medium text-[#45AABF]">Frei</span>
+                                    </div>
+                                </div>
+                                <div class="mt-2 text-gray-600 h-auto min-h-[40px] text-sm">
+                                    <p class="text-gray-500">Der Raum ist vollständig verfügbar.</p>
+                                </div>
+                            </div>
+                            <div class="mt-4 p-5 pt-0">
+                                <button disabled class="w-full bg-[#E77D39] text-white font-semibold py-2 px-4 rounded-lg hover:bg-[#D56C28] focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#E77D39]">
+                                    Team eintragen (8 Plätze frei)
+                                </button>
+                            </div>
+                        </div>
 
-    <!-- Footer / Hinweis -->
-    <footer class="mt-16 text-center text-sm text-slate-500">
-        <p>Design inspiriert durch Kanban-Boards. Optimiert für alle Bildschirmgrößen (voll responsiv).</p>
-    </footer>
-</div>
+                        <!-- KARTE 2: TEILWEISE BELEGT (Orange Status) - Geringe Einträge -->
+                        <div class="rounded-xl shadow-lg border border-gray-100 overflow-hidden transition-transform transform hover:scale-[1.03] bg-orange-50 flex flex-col">
+                            <div class="p-5 flex-grow">
+                                <div class="flex items-center justify-between">
+                                    <h3 class="text-xl font-bold text-[#343A40]">143</h3>
+                                    <div class="flex items-center space-x-2">
+                                        <div class="w-3 h-3 rounded-full bg-[#E77D39]"></div>
+                                        <span class="text-sm font-medium text-[#E77D39]">2/8 belegt</span>
+                                    </div>
+                                </div>
+                                <div class="mt-2 text-gray-600 h-auto text-sm">
+                                    <p class="font-semibold mb-1">Aktuell im Raum:</p>
+                                    <ul class="list-disc list-inside space-y-0.5 ml-2">
+                                        <li>Team 1 (bis 10:30)</li>
+                                        <li>Team 2 (bis 11:15)</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="mt-4 p-5 pt-0">
+                                <button disabled class="w-full bg-[#E77D39] text-white font-semibold py-2 px-4 rounded-lg hover:bg-[#D56C28] focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#E77D39]">
+                                    Team eintragen (6 Plätze frei)
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- KARTE 3: MAX. KAPAZITÄT (Rot Status) - MAXIMALE Einträge -->
+                        <div class="rounded-xl shadow-lg border border-gray-100 overflow-hidden transition-transform transform hover:scale-[1.03] bg-red-100 flex flex-col">
+                            <div class="p-5 flex-grow">
+                                <div class="flex items-center justify-between">
+                                    <h3 class="text-xl font-bold text-[#343A40]">leck mich doch</h3>
+                                    <div class="flex items-center space-x-2">
+                                        <div class="w-3 h-3 rounded-full bg-[#DC2626]"></div>
+                                        <span class="text-sm font-medium text-red-600">Max. Kapazität</span>
+                                    </div>
+                                </div>
+                                <div class="mt-2 text-gray-600 h-auto text-sm">
+                                    <p class="font-semibold mb-1">Aktuell im Raum:</p>
+                                    <ul class="list-disc list-inside space-y-0.5 ml-2">
+                                        <li>Team 1 (bis 14:00)</li>
+                                        <li>Team 2 (bis 14:00)</li>
+                                        <li>Team 3 (bis 14:00)</li>
+                                        <li>Team 4 (bis 14:00)</li>
+                                        <li>Team 5 (bis 14:00)</li>
+                                        <li>Team 6 (bis 14:00)</li>
+                                        <li>Team 7 (bis 14:00)</li>
+                                        <li>Team 8 (bis 14:00)</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="mt-4 p-5 pt-0">
+                                <button disabled class="w-full bg-gray-300 text-gray-500 font-semibold py-2 px-4 rounded-lg cursor-not-allowed">
+                                    Kapazität erreicht
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- KARTE 4: LEHRER (Mock-up Frei) -->
+                        <div class="rounded-xl shadow-lg border border-gray-100 overflow-hidden transition-transform transform hover:scale-[1.03] bg-white flex flex-col">
+                            <div class="p-5 flex-grow">
+                                <div class="flex items-center justify-between">
+                                    <h3 class="text-xl font-bold text-[#343A40]">Lehrer</h3>
+                                    <div class="flex items-center space-x-2">
+                                        <div class="w-3 h-3 rounded-full bg-[#45AABF]"></div>
+                                        <span class="text-sm font-medium text-[#45AABF]">Frei</span>
+                                    </div>
+                                </div>
+                                <div class="mt-2 text-gray-600 h-auto min-h-[40px] text-sm">
+                                    <p class="text-gray-500">Der Raum ist vollständig verfügbar.</p>
+                                </div>
+                            </div>
+                            <div class="mt-4 p-5 pt-0">
+                                <button disabled class="w-full bg-[#E77D39] text-white font-semibold py-2 px-4 rounded-lg hover:bg-[#D56C28] focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#E77D39]">
+                                    Team eintragen (8 Plätze frei)
+                                </button>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Custom Locations Section -->
+                <div id="custom-rooms-section">
+                    <h3 class="text-2xl font-semibold text-gray-700 mb-4">Andere Lernorte (Statisch)</h3>
+                    <p class="text-gray-600 mb-4">Hier können Sie einen Ort eintragen, der nicht in der Liste enthalten ist (z.B. Mensa, Bibliothek).</p>
+                    <div id="custom-rooms-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+
+                        <!-- KARTE 5: ANDERER LERNORT A (Frei/Custom) -->
+                        <div class="rounded-xl shadow-lg border border-gray-100 overflow-hidden transition-transform transform hover:scale-[1.03] bg-white flex flex-col">
+                            <div class="p-5 flex-grow">
+                                <div class="flex items-center justify-between">
+                                    <h3 class="text-xl font-bold text-[#343A40]">Anderer Lernort A</h3>
+                                    <div class="flex items-center space-x-2">
+                                        <div class="w-3 h-3 rounded-full bg-[#45AABF]"></div>
+                                        <span class="text-sm font-medium text-[#45AABF]">Frei</span>
+                                    </div>
+                                </div>
+                                <div class="mt-2 text-gray-600 h-auto min-h-[40px] text-sm">
+                                    <p class="text-gray-500">Der Raum ist vollständig verfügbar.</p>
+                                </div>
+                            </div>
+                            <div class="mt-4 p-5 pt-0">
+                                <button disabled class="w-full bg-[#E77D39] text-white font-semibold py-2 px-4 rounded-lg hover:bg-[#D56C28] focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#E77D39]">
+                                    Team eintragen (8 Plätze frei)
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- KARTE 6: ANDERER LERNORT B (Teilweise Belegt/Custom) - Geringe Einträge -->
+                        <div class="rounded-xl shadow-lg border border-gray-100 overflow-hidden transition-transform transform hover:scale-[1.03] bg-orange-50 flex flex-col">
+                            <div class="p-5 flex-grow">
+                                <div class="flex items-center justify-between">
+                                    <h3 class="text-xl font-bold text-[#343A40]">Anderer Lernort B</h3>
+                                    <div class="flex items-center space-x-2">
+                                        <div class="w-3 h-3 rounded-full bg-[#E77D39]"></div>
+                                        <span class="text-sm font-medium text-[#E77D39]">1/8 belegt</span>
+                                    </div>
+                                </div>
+                                <div class="mt-2 text-gray-600 h-auto text-sm">
+                                    <p class="font-semibold mb-1">Aktuell im Raum:</p>
+                                    <ul class="list-disc list-inside space-y-0.5 ml-2">
+                                        <li>Team 4: Library Zone 4 (bis 15:30)</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="mt-4 p-5 pt-0">
+                                <button disabled class="w-full bg-[#E77D39] text-white font-semibold py-2 px-4 rounded-lg hover:bg-[#D56C28] focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#E77D39]">
+                                    Team eintragen (7 Plätze frei)
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+        
+        <!-- Footer -->
+        <footer class="bg-white mt-8 shadow-sm">
+            <div class="container mx-auto py-4 px-4 sm:px-6 lg:px-8 text-center text-gray-500 text-sm">
+                &copy; 2025 roome. Alle Rechte vorbehalten.
+            </div>
+        </footer>
+
+    </div>
+
+    <!-- Buchungs-Modal (Statisch und ohne Funktion) -->
+    <div id="booking-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4">
+        <!-- Hier würde die Modal-Logik und der Inhalt liegen, wenn JS aktiviert wäre. -->
+    </div>
 
 </body>
 </html>

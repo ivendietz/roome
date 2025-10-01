@@ -6,7 +6,13 @@
     @vite(['resources/css/app.css', 'resources/js/app.ts'])
     @inertiaHead
 </head>
-<body class="bg-slate-50 min-h-screen p-4 md:p-8">
-@inertia
+<body class="antialiased bg-[#F9F9F9] text-[#343A40]">
+<div  class="min-h-screen flex flex-col">
+    <x-navbar></x-navbar>
+    <main class="flex-grow container mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        @inertia
+    </main>
+    <x-footer></x-footer>
+</div>
 </body>
 </html>

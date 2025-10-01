@@ -1,50 +1,79 @@
 <script setup lang="ts">
+import RoomCard from '@components/RoomCard/RoomCard.vue';
 const test: string = "saddsaghhgghghgh";
 </script>
 
 <template>
-    <div class="max-w-7xl mx-auto">
-        <!-- Header -->
-        <header class="mb-8 md:mb-12">
-            <h1 class="text-4xl md:text-5xl font-bold text-slate-900 leading-tight">
-                Raumplaner Dashboard
-            </h1>
-            <p class="text-lg text-slate-600 mt-2">
-                Übersicht der zugewiesenen Teams pro Raum (inkl. Team Backlog). Gesperrte Räume sind rot umrandet und gedämpft.
-            </p>
-        </header>
+    <div class="mb-6">
+        <h2 class="text-3xl font-bold text-[#343A40]">Raumübersicht</h2>
+        <p class="mt-1 text-gray-600">Finden Sie einen freien Raum und tragen Sie Ihr Team ein.</p>
+    </div>
+    <div id="room-grid" class="space-y-8">
+        <!-- Standard Rooms Section -->
+        <div id="standard-rooms-section">
+            <h3 class="text-2xl font-semibold text-gray-700 mb-4">Standardräume (Statisch)</h3>
+            <!-- Raster Layout: Responsive von 1 bis 4 Spalten -->
+            <div id="standard-rooms-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
 
-        <!-- Responsives Raum-Grid (Simulierte Tabelle) -->
-        <main id="room-grid" class="grid gap-6
-                                    grid-cols-1       /* Mobile */
-                                    sm:grid-cols-2    /* Tablet */
-                                    lg:grid-cols-3    /* Desktop */
-                                    xl:grid-cols-4    /* Large Desktop */
-                                    ">
-            <div id="room-${room.id}" class="room-card p-4 rounded-xl shadow-lg
-                    flex flex-col min-h-[300px] transition-all hover:shadow-xl ${backlogClass} border ${blockedClass}">
+                <RoomCard name="1" :max="2" :teams="['Team 1', 'Team 2']"></RoomCard>
+                <RoomCard name="2" :max="5" :teams="['Team 1']"></RoomCard>
+                <RoomCard name="3" :max="8" :teams="[]"></RoomCard>
 
-                <!-- Raum Titel (Raum Nummer) -->
-                <h3 class="text-xl font-extrabold ${titleColor} border-b border-current/30 pb-2 mb-4 flex items-center">
-                    ${room.name} ${blockedIcon}
-                </h3>
+            </div>
+        </div>
 
-                <!-- Platz für die Team Cards (Drop Zone) -->
-                <div class="card-container flex-grow overflow-y-auto pr-2">
-                    <!-- Hinweis, wenn der Raum leer ist -->
-                    ${room.teams.length === 0 ? `
-                    <div class="text-slate-400 text-center py-8 text-sm italic">
-                        ${isBlocked ? 'Raum ist gesperrt.' : room.isBacklog ? 'Keine Teams im Backlog.' : 'Hier können Team Cards platziert werden.'}
+        <!-- Custom Locations Section -->
+        <div id="custom-rooms-section">
+            <h3 class="text-2xl font-semibold text-gray-700 mb-4">Andere Lernorte (Statisch)</h3>
+            <p class="text-gray-600 mb-4">Hier können Sie einen Ort eintragen, der nicht in der Liste enthalten ist (z.B. Mensa, Bibliothek).</p>
+            <div id="custom-rooms-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+
+                <!-- KARTE 5: ANDERER LERNORT A (Frei/Custom) -->
+                <div class="rounded-xl shadow-lg border border-gray-100 overflow-hidden transition-transform transform hover:scale-[1.03] bg-white flex flex-col">
+                    <div class="p-5 flex-grow">
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-xl font-bold text-[#343A40]">Anderer Lernort A</h3>
+                            <div class="flex items-center space-x-2">
+                                <div class="w-3 h-3 rounded-full bg-[#45AABF]"></div>
+                                <span class="text-sm font-medium text-[#45AABF]">Frei</span>
+                            </div>
+                        </div>
+                        <div class="mt-2 text-gray-600 h-auto min-h-[40px] text-sm">
+                            <p class="text-gray-500">Der Raum ist vollständig verfügbar.</p>
+                        </div>
                     </div>
-                    ` : teamCardsHtml}
+                    <div class="mt-4 p-5 pt-0">
+                        <button disabled class="w-full bg-[#E77D39] text-white font-semibold py-2 px-4 rounded-lg hover:bg-[#D56C28] focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#E77D39]">
+                            Team eintragen (8 Plätze frei)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- KARTE 6: ANDERER LERNORT B (Teilweise Belegt/Custom) - Geringe Einträge -->
+                <div class="rounded-xl shadow-lg border border-gray-100 overflow-hidden transition-transform transform hover:scale-[1.03] bg-orange-50 flex flex-col">
+                    <div class="p-5 flex-grow">
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-xl font-bold text-[#343A40]">Anderer Lernort B</h3>
+                            <div class="flex items-center space-x-2">
+                                <div class="w-3 h-3 rounded-full bg-[#E77D39]"></div>
+                                <span class="text-sm font-medium text-[#E77D39]">1/8 belegt</span>
+                            </div>
+                        </div>
+                        <div class="mt-2 text-gray-600 h-auto text-sm">
+                            <p class="font-semibold mb-1">Aktuell im Raum:</p>
+                            <ul class="list-disc list-inside space-y-0.5 ml-2">
+                                <li>Team 4: Library Zone 4 (bis 15:30)</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="mt-4 p-5 pt-0">
+                        <button disabled class="w-full bg-[#E77D39] text-white font-semibold py-2 px-4 rounded-lg hover:bg-[#D56C28] focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#E77D39]">
+                            Team eintragen (7 Plätze frei)
+                        </button>
+                    </div>
                 </div>
             </div>
-        </main>
-
-        <!-- Footer / Hinweis -->
-        <footer class="mt-16 text-center text-sm text-slate-500">
-            <p>Design inspiriert durch Kanban-Boards. Optimiert für alle Bildschirmgrößen (voll responsiv).</p>
-        </footer>
+        </div>
     </div>
 </template>
 

@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import RoomCard from '@components/RoomCard/RoomCard.vue';
-const test: string = "saddsaghhgghghgh";
 </script>
 
 <template>
@@ -11,20 +10,20 @@ const test: string = "saddsaghhgghghgh";
     <div id="room-grid" class="space-y-8">
         <!-- Standard Rooms Section -->
         <div id="standard-rooms-section">
-            <h3 class="text-2xl font-semibold text-gray-700 mb-4">Standardräume (Statisch)</h3>
+            <h3 class="text-2xl font-semibold text-gray-700 mb-4">Standardräume</h3>
             <!-- Raster Layout: Responsive von 1 bis 4 Spalten -->
             <div id="standard-rooms-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
 
-                <RoomCard name="1" :max="2" :teams="['Team 1', 'Team 2']"></RoomCard>
-                <RoomCard name="2" :max="5" :teams="['Team 1']"></RoomCard>
-                <RoomCard name="3" :max="8" :teams="[]"></RoomCard>
+                <RoomCard name="Raum 1" :max="2" :teams="['Team 1', 'Team 2']"></RoomCard>
+                <RoomCard name="Raum 2" :max="5" :teams="['Team 3']"></RoomCard>
+                <RoomCard name="Raum 3" :max="8" :teams="[]"></RoomCard>
 
             </div>
         </div>
 
         <!-- Custom Locations Section -->
         <div id="custom-rooms-section">
-            <h3 class="text-2xl font-semibold text-gray-700 mb-4">Andere Lernorte (Statisch)</h3>
+            <h3 class="text-2xl font-semibold text-gray-700 mb-4">Andere Lernorte</h3>
             <p class="text-gray-600 mb-4">Hier können Sie einen Ort eintragen, der nicht in der Liste enthalten ist (z.B. Mensa, Bibliothek).</p>
             <div id="custom-rooms-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
 

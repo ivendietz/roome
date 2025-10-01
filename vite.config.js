@@ -15,7 +15,8 @@ export default defineConfig({
     ],
     resolve: {
         alias: {
-            '@components': path.resolve(__dirname, 'resources/js/components')
+            '@components': path.resolve(__dirname, 'resources/js/components'),
+            '@types': path.resolve(__dirname, 'resources/js/types'),
         },
     },
 });

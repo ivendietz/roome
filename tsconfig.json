@@ -12,7 +12,8 @@
         "baseUrl": ".",
         "paths": {
             "@components/*": ["resources/js/components/*"],
-            "@types/*": ["resources/js/types/*"]
+            "@types/*": ["resources/js/types/*"],
+            "@/*": ["resources/js/*"],
         }
     },
     "include": [

@@ -7,7 +7,7 @@ const props = defineProps<{
 }>();
 
 const isFull = computed(() => {
-    return props.use >= props.max;
+    return props.use >= props.max && props.max !== -1;
 });
 const freeSpots = computed(() => {
     return props.max - props.use;
@@ -19,6 +19,7 @@ const freeSpots = computed(() => {
         Kapazität erreicht
     </button>
     <button v-else disabled class="w-full bg-[#E77D39] text-white font-semibold py-2 px-4 rounded-lg hover:bg-[#D56C28] focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#E77D39]">
-        Types eintragen ({{freeSpots}} Plätze frei)
+        Team eintragen
+        <template v-if="max !== -1">({{freeSpots}} Plätze frei)</template>
     </button>
 </template>

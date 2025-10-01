@@ -98,3 +98,12 @@ Für eine bessere Entwicklungserfahrung mit Laravel + Vue + Inertia.js + Tailwin
 | **ESLint** | Linting für JavaScript/TypeScript |
 | **Prettier - Code Formatter** | Automatisches Formatieren des Codes |
 | **GitLens** | Git-Historie, Blame-Infos und Versionierung direkt in VSCode |
+| **Auto Close Tag** | Schließt HTML-/XML-Tags automatisch. |
+| **Auto Rename Tag** | Benennt den passenden Tag beim Ändern mit um. |
+| **DotENV** | Syntax-Highlighting und Vervollständigung für .env-Dateien. |
+| **Laravel Blade Snippets** | Code-Ausschnitte für Laravel Blade Templates.|
+| **Laravel Extra Intellisense** | Auto-Vervollständigung für Routen, Views und Config-Keys in Laravel. |
+| **Vue VSCode Snippets** | Code-Ausschnitte für Vue-Komponenten. |
+| **Vue** | 	Volle Sprachunterstützung, IntelliSense und Fehlerprüfung für .vue-Dateien. |
+| **PHP Intelephense** | Schnelle IntelliSense, Navigation und Fehlerprüfung für PHP. |
+| **Laravel goto view** | Direktes Springen von PHP-Code zur zugehörigen Blade-View-Datei. |

@@ -6,7 +6,7 @@
     @vite(['resources/css/app.css', 'resources/js/app.ts'])
     @inertiaHead
 </head>
-<body>
+<body class="bg-slate-50 min-h-screen p-4 md:p-8">
 @inertia
 </body>
 </html>

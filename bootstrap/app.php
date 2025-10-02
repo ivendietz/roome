@@ -10,9 +10,11 @@ return Application::configure(basePath: dirname(__DIR__))
         commands: __DIR__.'/../routes/console.php',
         health: '/up',
     )
-    ->withMiddleware(function (Middleware $middleware): void {
+    ->withSchedule(\App\Console\Schedule\RoomSchedule::class)   // <--- HIER
+    ->withMiddleware(function (Configuration $middleware) {
         //
     })
-    ->withExceptions(function (Exceptions $exceptions): void {
+    ->withExceptions(function (Configuration $exceptions) {
         //
-    })->create();
+    })
+    ->create();

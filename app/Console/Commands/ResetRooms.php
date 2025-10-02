@@ -26,7 +26,7 @@ class ResetRooms extends Command
      */
     public function handle()
     {
-        Room::query()->update(['group_id' => null]);
+        Room::query()->delete(); // Alle Räume löschen
 
         $this->info('Alle Räume wurden erfolgreich zurückgesetzt!');
     }

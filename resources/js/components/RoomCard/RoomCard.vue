@@ -12,6 +12,10 @@ const props = defineProps<{
     showSelectButton: boolean;
 }>();
 
+const emit = defineEmits<{
+    (e: 'click'): void
+}>()
+
 const isFull = computed(() => {
     return props.teams.length >= props.room.max_capacity && props.room.max_capacity !== -1;
 });
@@ -40,7 +44,7 @@ const isFree = computed(() => {
             </div>
         </div>
         <div v-if="showSelectButton" class="mt-4 p-5 pt-0">
-            <RoomButton :max="room.max_capacity" :use="teams.length"></RoomButton>
+            <RoomButton :max="room.max_capacity" :use="teams.length" @click="emit('click')" />
         </div>
     </div>
 </template>

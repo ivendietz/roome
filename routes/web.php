@@ -3,10 +3,10 @@
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
-Route::get('/', function () {
-    return Inertia::render('Welcome', []);
+Route::get('/', static function () {
+    return Inertia::render('GroupOverview', ['dashboardModus' => false]);
 });
 
-Route::get('/test', function () {
-    return view('test');
+Route::get('/dashboard', static function () {
+    return Inertia::render('GroupOverview', ['dashboardModus' => true]);
 });

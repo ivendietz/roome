@@ -12,8 +12,7 @@ class RoomController extends Controller
      */
     public function index()
     {
-        $rooms = Room::all();
-        return response()->json($rooms);
+        return response()->json(Room::all());
     }
 
     /**
@@ -29,15 +28,17 @@ class RoomController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $room = Room::create($request->only('name'));
+        return response()->json($room, 201);
     }
 
     /**
      * Display the specified resource.
      */
-    public function show(Room $room)
+    public function show(int $id)
     {
-        //
+        $room = Room::findOrFail($id);
+        return response()->json($room);
     }
 
     public function editName(Request $request, $id)
@@ -63,16 +64,20 @@ class RoomController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, Room $room)
+    public function update(Request $request, int $id)
     {
-        //
+        $room = Room::findOrFail($id);
+        $room->update($request->only('name'));
+        return response()->json($room);
     }
 
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(Room $room)
+    public function destroy(int $id)
     {
-        //
+        $room = Room::findOrFail($id);
+        $room->delete();
+        return response()->json(['success' => true]);
     }
 }

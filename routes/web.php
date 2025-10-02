@@ -14,6 +14,11 @@ Route::get('/dashboard', static function () {
 });
 
 Route::prefix('api/v1/')->group(static function () {
-    Route::get('/rooms', [RoomController::class, 'index']);
-    Route::get('/rooms/{id}/edit-name', [RoomController::class, 'editName']);
+    Route::prefix('room')->group(static function () {
+        Route::get('/', [RoomController::class, 'index']);
+        Route::post('/', [RoomController::class, 'store']);
+        Route::get('/{id}', [RoomController::class, 'show']);
+        Route::put('/{id}', [RoomController::class, 'update']);
+        Route::delete('/{id}', [RoomController::class, 'destroy']);
+    });
 });

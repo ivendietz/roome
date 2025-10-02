@@ -7,11 +7,11 @@ const props = defineProps<{
 }>();
 
 const isFull = computed(() => {
-    return props.use >= props.max;
+    return props.use >= props.max && props.max !== -1;
 });
 
 const isFree = computed(() => {
-    return props.use <= 0;
+    return props.use <= 0 || props.max === -1;
 });
 </script>
 
@@ -27,7 +27,7 @@ const isFree = computed(() => {
         </template>
         <template v-else>
             <div class="w-3 h-3 rounded-full bg-[#E77D39]"></div>
-            <span class="text-sm font-medium text-[#E77D39]">{{ use }}/{{ max }} belegt</span>
+            <span class="text-sm font-medium text-[#E77D39]">{{ use }}/{{ max === -1 ? '∞' : max }} belegt</span>
         </template>
     </div>
 </template>

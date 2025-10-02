@@ -11,7 +11,9 @@
         "lib": ["ESNext", "DOM"],
         "baseUrl": ".",
         "paths": {
-            "@components/*": ["resources/js/components/*"]
+            "@components/*": ["resources/js/components/*"],
+            "@types/*": ["resources/js/types/*"],
+            "@/*": ["resources/js/*"],
         }
     },
     "include": [

@@ -1,6 +1,7 @@
 import './bootstrap';
-import { createApp, h } from 'vue'
-import { createInertiaApp } from '@inertiajs/vue3'
+import { createApp, h } from 'vue';
+import { createInertiaApp } from '@inertiajs/vue3';
+// @ts-expect-error: Vite import.meta.glob is not typed by default
 const pages = import.meta.glob('./Pages/**/*.vue');
 
 createInertiaApp({

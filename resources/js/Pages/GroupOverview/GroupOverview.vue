@@ -6,21 +6,19 @@ import {computed, ref} from "vue";
 import Layout from "@components/Layout/Layout.vue";
 import {useDialog} from "@components/Dialog/useDialog";
 import TestDialog from "@/Pages/GroupOverview/atoms/TestDialog.vue";
+import {usePoll} from "@inertiajs/vue3";
 
-defineProps<{
+const props = defineProps<{
     dashboardModus: boolean,
+    rooms: Room[],
 }>();
+
+usePoll(10000);
 
 const { openDialog } = useDialog();
 
-const rooms = ref<Room[]>([
-    {name:'Raum 1', max_capacity: 3, id: 1, can_set_custom_place:false, created_at:'', is_active: true, updated_at: ''},
-    {name:'Anderer Lernort A', max_capacity: -1, id: 2, can_set_custom_place:true, created_at:'', is_active: true, updated_at: ''},
-    {name:'Raum 3', max_capacity: 2, id: 3, can_set_custom_place:false, created_at:'', is_active: true, updated_at: ''}
-]);
-
 const aktiveRooms = computed(() => {
-    return rooms.value.filter(room => room.is_active);
+    return props.rooms.filter(room => room.is_active);
 })
 
 const customPlaceRooms = computed(() => {

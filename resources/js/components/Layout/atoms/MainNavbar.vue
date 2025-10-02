@@ -1,0 +1,24 @@
+<script setup lang="ts">
+import Logo from "@components/Logo/Logo.vue";
+
+defineProps<{
+    appName: string,
+}>();
+</script>
+<template>
+    <header class="bg-white shadow-md sticky top-0 z-10">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center space-x-3">
+                    <!-- LOGO SVG (Grid Icon) -->
+                    <Logo />
+                    <!-- ENDE LOGO SVG -->
+                    <h1 class="text-2xl font-bold text-[#E77D39]">{{ appName }}</h1>
+                </div>
+                <div class="hidden sm:block">
+                    <p class="text-sm text-gray-500">Räume im Blick</p>
+                </div>
+            </div>
+        </div>
+    </header>
+</template>

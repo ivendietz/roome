@@ -34,6 +34,7 @@ cp .env.example .env
 php artisan key:generate
 
 # Node Modules
+# Zu beachten Windows Einstellung
 npm install
 
 # Dev Server starten

@@ -8,12 +8,13 @@ const appName: string = 'Roome';
 
 defineProps<{
     pageTitel: string,
+    isAdmin?: boolean,
 }>();
 </script>
 
 <template>
     <Head :title="pageTitel + ' - ' + appName" />
-    <MainNavbar :appName="appName" />
+    <MainNavbar :appName="isAdmin !== true ? appName : appName + ' Administration'" />
     <main class="flex-grow container mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <slot />
     </main>

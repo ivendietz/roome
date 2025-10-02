@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Room;
 use Illuminate\Http\Request;
+use Inertia\Inertia;
 
 class RoomController extends Controller
 {
@@ -68,7 +69,7 @@ class RoomController extends Controller
     {
         $room = Room::findOrFail($id);
         $room->update($request->only('name'));
-        return response()->json($room);
+        return Inertia::render('GroupAdminEdit', ['room' =>  $room]);
     }
 
     /**

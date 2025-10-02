@@ -13,6 +13,10 @@ Route::get('/dashboard', static function () {
     return Inertia::render('GroupOverview', ['dashboardModus' => true, 'rooms' =>  Room::all()]);
 });
 
+Route::get('/room/{id}', static function () {
+    return Inertia::render('GroupAdminEdit', ['room' =>  Room::find(request()->id)]);
+});
+
 Route::prefix('api/v1/')->group(static function () {
     Route::prefix('room')->group(static function () {
         Route::get('/', [RoomController::class, 'index']);

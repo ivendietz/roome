@@ -7,18 +7,15 @@ import type { Room } from "@/types/Room";
 import { router } from '@inertiajs/vue3';
 import {Link} from "@inertiajs/vue3";
 import {useDialog} from "@components/Dialog/useDialog";
-import DeleteDialog from "@/Pages/RoomAdminList/DeleteDialog.vue";
+import RoomDeleteDialog from "./RoomDeleteDialog.vue";
 
 const { openDialog } = useDialog();
 
-const props = defineProps<{
+defineProps<{
     rooms: Room[],
 }>();
-
-const openAddRoomModal = () => { console.log('Modal zum Hinzufügen eines Raumes öffnen'); };
-const editRoom = (roomId: any) => { console.log(`Raum ${roomId} bearbeiten`); };
 const deleteRoom = (room: Room) => {
-    openDialog('Möchten Sie den Raum wirklich löschen?', DeleteDialog, { room: room });
+    openDialog('Möchten Sie den Raum wirklich löschen?', RoomDeleteDialog, { room: room });
 };
 
 const createRoom = () => {

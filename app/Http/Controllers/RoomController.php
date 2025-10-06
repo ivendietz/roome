@@ -8,9 +8,6 @@ use Inertia\Inertia;
 
 class RoomController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
     public function index()
     {
         return Inertia::render('RoomAdminList', [
@@ -20,8 +17,8 @@ class RoomController extends Controller
 
     public function store(Request $request)
     {
-        $room = Room::create($request->only('name'));
-        return redirect()->route('room.index');
+        Room::create($request->all());
+        return Inertia::location(route('room.index'));
     }
 
     public function show(int $id): \Inertia\Response

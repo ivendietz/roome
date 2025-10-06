@@ -31,7 +31,3 @@ const { closeDialog, dialogProps } = useDialog();
         </button>
     </div>
 </template>
-
-<style scoped>
-
-</style>

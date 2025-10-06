@@ -1,3 +1,5 @@
+import {Team} from "@/types/Team";
+
 export type Room = {
     id: number;
     name: string;
@@ -6,4 +8,8 @@ export type Room = {
     can_set_custom_place: boolean;
     created_at: string;
     updated_at: string;
+}
+
+export type RoomWithTeams = Room & {
+    teams: Team[];
 }

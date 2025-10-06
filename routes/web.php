@@ -3,11 +3,16 @@
 use App\Http\Controllers\RoomController;
 use App\Http\Controllers\TeamController;
 use App\Models\Room;
+use App\Models\Team;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
 Route::get('/', static function () {
-    return Inertia::render('RoomOverview', ['dashboardModus' => false, 'rooms' =>  Room::all()]);
+    $rooms = Room::all()->map(function ($room) {
+        $room->teams = Team::get()->where('room_id', $room->id);
+        return $room;
+    });
+    return Inertia::render('RoomOverview', ['dashboardModus' => false, 'rooms' => $rooms ]);
 });
 
 Route::get('/dashboard', static function () {

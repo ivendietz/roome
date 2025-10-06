@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import RoomCard from '@/Pages/RoomOverview/atoms/RoomCard/RoomCard.vue';
-import type { Room } from "@/types/Room";
-import type { Team } from "@/types/Team";
+import type { RoomWithTeams } from "@/types/Room";
 import {computed, ref} from "vue";
 import Layout from "@components/Layout/Layout.vue";
 import {useDialog} from "@components/Dialog/useDialog";
@@ -10,7 +9,7 @@ import {usePoll} from "@inertiajs/vue3";
 
 const props = defineProps<{
     dashboardModus: boolean,
-    rooms: Room[],
+    rooms: RoomWithTeams[],
 }>();
 
 usePoll(10000);
@@ -44,9 +43,7 @@ const standardRooms = computed(() => {
                 <!-- Raster Layout: Responsive von 1 bis 4 Spalten -->
                 <div id="standard-rooms-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
 
-                    <RoomCard v-for="room in standardRooms" :room="room" :teams="[{
-                    name: 'Team 1', place: 'Room 1', id: 1, created_at: '', updated_at: ''
-                }]" :showSelectButton="!dashboardModus" @click="openDialog('Test ' + room.name, TestDialog, false)" />
+                    <RoomCard v-for="room in standardRooms" :room="room" :teams="room.teams" :showSelectButton="!dashboardModus" @click="openDialog('Test ' + room.name, TestDialog, false)" />
 
                 </div>
             </div>
@@ -57,9 +54,7 @@ const standardRooms = computed(() => {
                 <p v-if="!dashboardModus" class="text-gray-600 mb-4">Hier können Sie einen Ort eintragen, der nicht in der Liste enthalten ist (z.B. Mensa, Bibliothek).</p>
                 <div id="custom-rooms-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
 
-                    <RoomCard v-for="room in customPlaceRooms" :room="room" :teams="[{
-                    name: 'Team 1', place: 'Room 1', id: 1, created_at: '', updated_at: ''
-                }]" showCustomPlace :showSelectButton="!dashboardModus" />
+                    <RoomCard v-for="room in customPlaceRooms" :room="room" :teams="room.teams" showCustomPlace :showSelectButton="!dashboardModus" />
 
                 </div>
             </div>

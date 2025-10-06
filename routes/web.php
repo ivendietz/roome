@@ -20,6 +20,7 @@ Route::get('/dashboard', static function () {
 });
 
 Route::prefix('admin/')->group(static function () {
+    Route::get('/', [RoomController::class, 'index']);
     Route::prefix("room")->group(static function () {
         Route::get('/', [RoomController::class, 'index'])->name('room.index');
         Route::get('/edit/{id}', [RoomController::class, 'show']);

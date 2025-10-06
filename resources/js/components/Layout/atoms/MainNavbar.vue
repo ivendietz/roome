@@ -13,7 +13,9 @@ defineProps<{
             <div class="flex items-center justify-between h-16">
                 <div class="flex items-center space-x-3">
                     <!-- LOGO SVG (Grid Icon) -->
-                    <Logo />
+                    <Link href="/">
+                        <Logo />
+                    </Link>
                     <!-- ENDE LOGO SVG -->
                     <h1 class="text-2xl font-bold text-primary">{{ appName }}</h1>
                 </div>

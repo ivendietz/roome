@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import type { Room } from "@/types/Room";
-import type { Team } from "@/types/Team";
-import RoomStatus from "@components/RoomCard/atoms/RoomStatus.vue";
-import RoomButton from "@components/RoomCard/atoms/RoomButton.vue";
+import type { Room } from "@types/Room";
+import type { Team } from "@types/Team";
+import RoomStatus from "@/Pages/RoomOverview/atoms/RoomCard/atoms/RoomStatus.vue";
+import RoomButton from "@/Pages/RoomOverview/atoms/RoomCard/atoms/RoomButton.vue";
 import {computed} from "vue";
 
 const props = defineProps<{
@@ -27,7 +27,7 @@ const isFree = computed(() => {
 
 <template>
     <div class="rounded-xl shadow-lg border border-gray-100 overflow-hidden transition-transform transform hover:scale-[1.03] flex flex-col"
-    :class="[ isFull ? 'bg-red-100' : isFree || props.room.max_capacity === -1 ? 'bg-white' : 'bg-orange-50' ]">
+    :class="[ isFull ? 'bg-red-100' : 'bg-white' ]">
         <div class="p-5 flex-grow">
             <div class="flex items-center justify-between">
                 <h3 class="text-xl font-bold text-[#343A40]">{{ room.name }}</h3>

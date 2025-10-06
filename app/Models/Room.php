@@ -9,5 +9,5 @@ class Room extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['name'];
+    protected $fillable = ['name', 'max_capacity', 'is_active', 'can_set_custom_place'];
 }

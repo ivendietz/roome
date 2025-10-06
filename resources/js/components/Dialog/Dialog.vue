@@ -57,9 +57,7 @@ const handleBackdropClick = () => {
                             <CloseIcon />
                         </button>
                     </div>
-                    <div class="p-8 flex items-center justify-center flex-grow">
-                        <component :is="dialogContent" v-if="dialogContent" />
-                    </div>
+                    <component :is="dialogContent" v-if="dialogContent" />
                 </div>
             </Transition>
         </div>

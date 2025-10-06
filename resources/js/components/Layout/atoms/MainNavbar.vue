@@ -1,8 +1,10 @@
 <script setup lang="ts">
 import Logo from "@components/Logo/Logo.vue";
+import {Link} from "@inertiajs/vue3";
 
 defineProps<{
     appName: string,
+    isAdmin: boolean,
 }>();
 </script>
 <template>
@@ -13,9 +15,13 @@ defineProps<{
                     <!-- LOGO SVG (Grid Icon) -->
                     <Logo />
                     <!-- ENDE LOGO SVG -->
-                    <h1 class="text-2xl font-bold text-[#E77D39]">{{ appName }}</h1>
+                    <h1 class="text-2xl font-bold text-primary">{{ appName }}</h1>
                 </div>
-                <div class="hidden sm:block">
+                <div v-if="isAdmin">
+                    <Link :href="`/admin/room`" class="text-sm text-primary/60 hover:text-primary/90 mr-2 sm:mr-4">Räume</Link>
+                    <Link :href="`/admin/team`" class="text-sm text-primary/60 hover:text-primary/90 mr-2 sm:mr-4">Teams</Link>
+                </div>
+                <div v-else class="hidden sm:block">
                     <p class="text-sm text-gray-500">Räume im Blick</p>
                 </div>
             </div>

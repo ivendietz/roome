@@ -4,6 +4,7 @@ namespace Database\Seeders;
 
 use App\Models\Room;
 use App\Models\User;
+use App\Models\Team;
 // use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
@@ -22,5 +23,6 @@ class DatabaseSeeder extends Seeder
 //        ]);
 
         Room::factory(10)->create();
+        Team::factory(10)->create();
     }
 }

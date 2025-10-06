@@ -1,8 +1,10 @@
 <?php
 
-use Illuminate\Foundation\Inspiring;
-use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\Schedule;
 
-Artisan::command('inspire', function () {
-    $this->comment(Inspiring::quote());
-})->purpose('Display an inspiring quote');
+Schedule::call(function () {
+    // du könntest auch direkt Code hier ausführen
+})->everyMinute();
+
+// ✅ dein Command
+Schedule::command('rooms:reset')->dailyAt('23:00');

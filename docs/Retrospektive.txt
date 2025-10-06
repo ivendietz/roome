@@ -1,0 +1,53 @@
+Retrospektive
+
+Einstieg:
+	-Wie war der Sprint in einem Wort?
+		-Flawless
+		-Effektiv
+		-Dynamisch
+		-Strukturiert
+
+
+Hauptteil:
+	-Was haben wir gut gemacht?
+		-Kommunikation
+		-Aufgaben Zielgerichtet errichtet
+		-Gruppendynamik
+		-Unterschiedliche Arbeitsgruppen mit eingebunden
+	-Was haben wir gelernt?
+		-Projekt aufsetzten
+		-Umgang mit Scrumboard
+		-Umgang mit GitHub
+	-Was müssen wir in Zukunft anders machen?
+		-Gruppenabsprache
+		-Kleinere Aufgaben
+		-Absprache der Aufgaben
+	-Was haben wir bisher nicht verstanden?
+		-Tiefere Ebenen von GitHub
+		-Laravel Framework für PHP
+
+	-Priorisieren:
+		-Absprache der Aufgaben
+		-PHP und das Laravel Framework
+		-GitHub
+	-Ursachen:
+		-Gruppendynamik (Gut sowohl als auch Schlecht)
+		-PHP neue Sprache für den größten Teil der Gruppe
+		-Mangelnde Kenntnisse
+	-Maßnahmen:
+		-Weiterhin gemeinsam PHP lernen.
+		-Learning by doing (GitHub)
+		
+
+Ende:
+	-Zusammenfassung:
+		-Die Gruppendynamik ist gut für die Gruppe (kann ich seltenen Fall auch mal hinderlich sein)
+		-Gruppe ist gut aufgeteilt 2x AE und 2x System 
+		-Alle Gruppenmitglieder konnten neues Wissen aneignen
+		-Hin und wieder fehlt noch etwas für die Absprache unter der Gruppe
+	-Feedback zu der Retrospektive:
+		-Eindruck des Teams, Gruppendynamik stimmt und im allgemein das Miteinander
+		-Der Ablauf war gut geschildert und einfach zu verstehen
+		-Das Positive an der Standard Methode sie ist Einfach aufzubauen und für jeden Verständlich
+		-Jeder wurde Ernst genommen
+		-Verbesserung der Nächsten Runde, wäre eine Stimmungsabfrage

@@ -1,0 +1,23 @@
+Ablauf Checkpoint
+
+Montag der 06.10
+	x-Repository
+	x-Jeder hat zugriff darauf
+	x-Jeder SuS hat commits
+	x-Ein Agiles Scrumboard ist vorhanden und mit den Lehrkräften geteilt
+	x-Szenario festgelegt
+
+Wichtig, jeder sollte den gleichen Sprechanteil haben.
+
+()- Vorstellung des Repository
+()- Alle Commits u. Jeder hat Zugriff darauf
+()- Agiles Scrumboard
+()- Szenario Festgelegt, Erklärung des Projekts
+
+
+Was ist zu Teilen auf dem Bildschirm:
+-GitHub als Repository
+-GitHub für Commits u. Zugriff
+-GutHub für das Scrumboard
+
+

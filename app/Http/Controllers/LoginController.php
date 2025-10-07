@@ -29,6 +29,7 @@ class LoginController extends Controller
     {
         $request->session()->forget('master_password_authenticated');
         $request->session()->regenerate();
+
         return redirect()->route('login');
     }
 }

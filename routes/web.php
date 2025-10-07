@@ -32,7 +32,7 @@ Route::prefix('admin/')
     ->middleware('master.auth')
     ->group(static function () {
         Route::get('/', [RoomController::class, 'index']);
-        Route::prefix("room")->group(static function () {
+        Route::prefix('room')->group(static function () {
             Route::get('/', [RoomController::class, 'index'])->name('room.index');
             Route::get('/edit/{id}', [RoomController::class, 'show']);
             Route::put('/edit/{id}', [RoomController::class, 'update']);
@@ -42,7 +42,7 @@ Route::prefix('admin/')
             Route::post('create', [RoomController::class, 'store']);
             Route::delete('/delete/{id}', [RoomController::class, 'destroy']);
         });
-        Route::prefix("team")->group(static function () {
+        Route::prefix('team')->group(static function () {
             Route::get('/', [TeamController::class, 'index'])->name('team.index');
             Route::get('/edit/{id}', [TeamController::class, 'show']);
             Route::put('/edit/{id}', [TeamController::class, 'update']);
@@ -51,5 +51,5 @@ Route::prefix('admin/')
             });
             Route::post('create', [TeamController::class, 'store']);
             Route::delete('/delete/{id}', [TeamController::class, 'destroy']);
+        });
     });
-});

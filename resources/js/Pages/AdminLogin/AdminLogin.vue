@@ -1,13 +1,8 @@
 <script setup lang="ts">
 import RButton from "@components/inputs/RButton/RButton.vue";
 import SubmitIcon from "@components/icons/SubmitIcon.vue";
-import type { Room } from "@/types/Room";
 import Layout from "@components/Layout/Layout.vue";
-import RSwitch from "@components/inputs/RSwitch/RSwitch.vue";
 import RInput from "@components/inputs/RInput/RInput.vue";
-import MetaDataInfo from "@components/MetaDataInfo/MetaDataInfo.vue";
-import {formatDateAndTime} from "@/utils/formating";
-import { useDialog } from "@components/Dialog/useDialog";
 import { useForm } from "@inertiajs/vue3";
 import Alert from "@components/Alert/Alert.vue";
 

@@ -1,6 +1,6 @@
 name: Rudimentäre CI/CD (Minimal)
 
-# Trigger der Pipeline: Ausführung bei Push und Pull Request auf 'main'
+# Trigger der Pipeline: Ausführung bei Push und Pull Request auf 'main' +
 on:
   push:
     branches: [ main ]

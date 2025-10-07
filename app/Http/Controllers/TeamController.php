@@ -18,12 +18,14 @@ class TeamController extends Controller
     public function store(Request $request)
     {
         Team::create($request->only('name'));
+
         return Inertia::location(route('team.index'));
     }
 
     public function show(int $id): \Inertia\Response
     {
         $room = Team::findOrFail($id);
+
         return Inertia::render('TeamAdminEdit', ['team' => $room]);
     }
 
@@ -31,6 +33,7 @@ class TeamController extends Controller
     {
         $room = Team::findOrFail($id);
         $room->update($request->only('name'));
+
         return Inertia::render('TeamAdminEdit', [
             'team' => $room->fresh(),
         ]);
@@ -40,6 +43,7 @@ class TeamController extends Controller
     {
         $room = Team::findOrFail($id);
         $room->delete();
+
         return Inertia::location(route('team.index'));
     }
 }

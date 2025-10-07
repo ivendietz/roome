@@ -1,6 +1,5 @@
 <?php
 
-use App\Http\Controllers\LoginController;
 use App\Http\Controllers\RoomController;
 use App\Http\Controllers\TeamController;
 use App\Models\Room;
@@ -11,13 +10,15 @@ use Inertia\Inertia;
 Route::get('/', static function () {
     $rooms = Room::all()->map(function ($room) {
         $room->teams = Team::get()->where('room_id', $room->id);
+
         return $room;
     });
-    return Inertia::render('RoomOverview', ['dashboardModus' => false, 'rooms' => $rooms ]);
+
+    return Inertia::render('RoomOverview', ['dashboardModus' => false, 'rooms' => $rooms]);
 });
 
 Route::get('/dashboard', static function () {
-    return Inertia::render('RoomOverview', ['dashboardModus' => true, 'rooms' =>  Room::all()]);
+    return Inertia::render('RoomOverview', ['dashboardModus' => true, 'rooms' => Room::all()]);
 });
 
 Route::get('admin/login', static function () {

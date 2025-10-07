@@ -22,6 +22,7 @@ defineProps<{
                 <div v-if="isAdmin">
                     <Link :href="`/admin/room`" class="text-sm text-primary/60 hover:text-primary/90 mr-2 sm:mr-4">Räume</Link>
                     <Link :href="`/admin/team`" class="text-sm text-primary/60 hover:text-primary/90 mr-2 sm:mr-4">Teams</Link>
+                    <Link :href="`/admin/logout`" class="text-sm text-red-600 hover:text-red-900 mr-2 sm:mr-4">Logout</Link>
                 </div>
                 <div v-else class="hidden sm:block">
                     <p class="text-sm text-gray-500">Räume im Blick</p>

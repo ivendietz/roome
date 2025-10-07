@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Middleware\MasterPasswordCheck;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -15,7 +16,9 @@ return Application::configure(basePath: dirname(__DIR__))
         $schedule->command('rooms:reset')->dailyAt('23:00');
     })
     ->withMiddleware(function (Middleware $middleware) {
-        //
+        $middleware->alias([
+            'master.auth' => MasterPasswordCheck::class, // <-- Ihr Alias
+        ]);
     })
     ->withExceptions(function (Exceptions $exceptions) {
         //

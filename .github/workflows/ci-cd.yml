@@ -86,17 +86,20 @@ jobs:
           php -r "file_exists('.env') || copy('.env.example', '.env');"
           php artisan key:generate
 
-      - name: 🔨 Führe DB-Migrationen aus
-        # Erstellt die SQLite-Datenbankdatei und führt Migrationen aus
-        run: |
-          touch database/database.sqlite
-          php artisan migrate --force
+      # *** WICHTIGE HINZUFÜGUNG: Erstellen der Datenbankdatei für SQLite ***
+      - name: 💾 Erstelle SQLite-DB-Datei
+        run: touch database/database.sqlite
 
       # ---------------------------
       # Code Quality & Tests (CI)
       # ---------------------------
       - name: 🧹 Laravel Pint (Code Linter)
-        run: ./vendor/bin/pint --test # Nur testen, nicht reparieren
+        run: ./vendor/bin/pint --test
+
+      # *** WICHTIGE HINZUFÜGUNG: Migrations-Schritt muss VOR PHPUnit stehen ***
+      - name: 🔨 Führe DB-Migrationen aus
+        # Der Befehl muss hier ausgeführt werden, um die Tabellen für die Tests zu erstellen.
+        run: php artisan migrate --force
 
       - name: 🧪 Führe Unit & Feature Tests (PHPUnit) aus
         run: vendor/bin/phpunit

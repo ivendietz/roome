@@ -15,7 +15,7 @@ env:
   DB_CONNECTION: sqlite
   # Erstellt eine In-Memory SQLite-Datenbank für schnelle Tests.
   # Alternativ könnten Sie MySQL verwenden (siehe Hinweise unten).
-  
+
 jobs:
   build_and_test:
     name: Build & Test (Laravel & Vue)
@@ -33,7 +33,7 @@ jobs:
     #     ports:
     #       - 3306:3306
     #     options: --health-cmd="mysqladmin ping" --health-interval=10s --health-timeout=5s --health-retries=10
-    
+
     steps:
       - name: 📥 Code Checkout
         uses: actions/checkout@v4
@@ -101,9 +101,6 @@ jobs:
         # Der Befehl muss hier ausgeführt werden, um die Tabellen für die Tests zu erstellen.
         run: php artisan migrate --force
 
-      - name: 🧪 Führe Unit & Feature Tests (PHPUnit) aus
-        run: vendor/bin/phpunit
-
       # ---------------------------
       # Frontend Build (CD)
       # ---------------------------
@@ -111,4 +108,7 @@ jobs:
         run: npm run build
         env:
           NODE_ENV: production # Stellt sicher, dass Vite den Prod-Build ausführt
+
+      - name: 🧪 Führe Unit & Feature Tests (PHPUnit) aus
+        run: vendor/bin/phpunit
 

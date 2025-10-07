@@ -1,0 +1,12 @@
+Checkpoint am 13.10.2025
+
+-lauffähige Pipeline (inkl. runner & tests)
+-Grundfunktionen der Software 
+-Faktorisierung/Gewichtung fürs Fachgespräch sind festgelegt
+
+Faktorisierung (Faktor 2-6, 16 sind zu vergeben auf Vier Faktoren)
+	-Continous Delivery Pipeline
+	-Software
+	-Open-Source- vs. Closed-Source-Software (Entscheidungsfindung)
+	-Iterativer Softwareentwicklungszyklus (Einfach Verkaufen)
+

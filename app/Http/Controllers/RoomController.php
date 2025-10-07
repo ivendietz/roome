@@ -18,12 +18,14 @@ class RoomController extends Controller
     public function store(Request $request)
     {
         Room::create($request->all());
+
         return Inertia::location(route('room.index'));
     }
 
     public function show(int $id): \Inertia\Response
     {
         $room = Room::findOrFail($id);
+
         return Inertia::render('RoomAdminEdit', ['room' => $room]);
     }
 
@@ -31,6 +33,7 @@ class RoomController extends Controller
     {
         $room = Room::findOrFail($id);
         $room->update($request->all());
+
         return Inertia::render('RoomAdminEdit', [
             'room' => $room->fresh(),
         ]);
@@ -40,6 +43,7 @@ class RoomController extends Controller
     {
         $room = Room::findOrFail($id);
         $room->delete();
+
         return Inertia::location(route('room.index'));
     }
 }

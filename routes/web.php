@@ -10,18 +10,20 @@ use Inertia\Inertia;
 Route::get('/', static function () {
     $rooms = Room::all()->map(function ($room) {
         $room->teams = Team::get()->where('room_id', $room->id);
+
         return $room;
     });
-    return Inertia::render('RoomOverview', ['dashboardModus' => false, 'rooms' => $rooms ]);
+
+    return Inertia::render('RoomOverview', ['dashboardModus' => false, 'rooms' => $rooms]);
 });
 
 Route::get('/dashboard', static function () {
-    return Inertia::render('RoomOverview', ['dashboardModus' => true, 'rooms' =>  Room::all()]);
+    return Inertia::render('RoomOverview', ['dashboardModus' => true, 'rooms' => Room::all()]);
 });
 
 Route::prefix('admin/')->group(static function () {
     Route::get('/', [RoomController::class, 'index']);
-    Route::prefix("room")->group(static function () {
+    Route::prefix('room')->group(static function () {
         Route::get('/', [RoomController::class, 'index'])->name('room.index');
         Route::get('/edit/{id}', [RoomController::class, 'show']);
         Route::put('/edit/{id}', [RoomController::class, 'update']);
@@ -31,7 +33,7 @@ Route::prefix('admin/')->group(static function () {
         Route::post('create', [RoomController::class, 'store']);
         Route::delete('/delete/{id}', [RoomController::class, 'destroy']);
     });
-    Route::prefix("team")->group(static function () {
+    Route::prefix('team')->group(static function () {
         Route::get('/', [TeamController::class, 'index'])->name('team.index');
         Route::get('/edit/{id}', [TeamController::class, 'show']);
         Route::put('/edit/{id}', [TeamController::class, 'update']);

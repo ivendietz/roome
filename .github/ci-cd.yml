@@ -1,0 +1,66 @@
+name: Rudimentäre CI/CD (Minimal)
+
+# Trigger der Pipeline: Ausführung bei Push und Pull Request auf 'main'
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  minimal_build:
+    name: Minimaler Build (Backend & Frontend)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: 📥 Code Checkout
+        uses: actions/checkout@v4
+
+      # ---------------------------
+      # 1. PHP & Composer Setup
+      # ---------------------------
+      - name: ⚙️ Setup PHP 8.2 & Composer
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          extensions: dom, curl, libxml, mbstring, zip
+          tools: composer:v2
+
+      - name: 📦 Composer Cache
+        # Caching der PHP-Abhängigkeiten
+        uses: actions/cache@v4
+        with:
+          path: vendor
+          key: ${{ runner.os }}-composer-${{ hashFiles('**/composer.lock') }}
+
+      - name: 💾 Install Composer Dependencies
+        # Installiert alle Abhängigkeiten
+        run: composer install --prefer-dist --no-progress --no-suggest
+
+      # ---------------------------
+      # 2. Node.js & NPM Setup
+      # ---------------------------
+      - name: 🟢 Setup Node.js (LTS)
+        uses: actions/setup-node@v4
+        with:
+          node-version: 'lts/*'
+
+      - name: 📦 NPM Cache
+        # Caching der Node-Abhängigkeiten
+        uses: actions/cache@v4
+        with:
+          path: ~/.npm
+          key: ${{ runner.os }}-node-${{ hashFiles('**/package-lock.json') }}
+
+      - name: 💾 Install NPM Dependencies
+        # Installiert Frontend-Abhängigkeiten
+        run: npm ci
+
+      # ---------------------------
+      # 3. Frontend Build
+      # ---------------------------
+      - name: 🏗️ Baue produktionsfertiges Frontend (Vite/Vue)
+        # Stellt sicher, dass das Frontend ohne Fehler gebaut werden kann
+        run: npm run build
+        env:
+          NODE_ENV: production

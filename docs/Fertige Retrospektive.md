@@ -4,7 +4,7 @@ Fertige Retrospektive
 
 Retrospektive vom 06.10.2025
 
-Team 14, bestehend aus: Iven, Marcel, Nicklas, Leon
+Team 14, bestehend aus: Iven, Marcel, Niklas, Leon
 
 Team Aufbau: 4 Personen (2x Anwendungsentwicklung, 2x Systemintegration)
 

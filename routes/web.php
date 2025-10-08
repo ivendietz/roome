@@ -1,24 +1,45 @@
 <?php
 
+use App\Http\Controllers\LoginController;
 use App\Http\Controllers\RoomController;
 use App\Http\Controllers\TeamController;
 use App\Models\Room;
 use App\Models\Team;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
+use Illuminate\Http\Request;
 
 Route::get('/', static function () {
     $rooms = Room::all()->map(function ($room) {
-        $room->teams = Team::get()->where('room_id', $room->id);
-
+        $room->teams = Team::get()->where('room_id', $room->id)->values();
         return $room;
     });
 
-    return Inertia::render('RoomOverview', ['dashboardModus' => false, 'rooms' => $rooms]);
+    return Inertia::render('RoomOverview', ['dashboardModus' => false, 'rooms' => $rooms, "teams" => Team::all()]);
+});
+
+Route::post('/', static function (Request $request) {
+    $team = Team::findOrFail($request->input('team_id'));
+    $roomId = $request->input('room_id');
+    $place = $request->input('place');
+    $team->update(['room_id' => $roomId, 'place' => $place]);
+
+
+    $rooms = Room::all()->map(function ($room) {
+        $room->teams = Team::get()->where('room_id', $room->id)->values();
+        return $room;
+    });
+
+    return Inertia::render('RoomOverview', ['dashboardModus' => false, 'rooms' => $rooms, "teams" => Team::all()]);
 });
 
 Route::get('/dashboard', static function () {
-    return Inertia::render('RoomOverview', ['dashboardModus' => true, 'rooms' => Room::all()]);
+    $rooms = Room::all()->map(function ($room) {
+        $room->teams = Team::get()->where('room_id', $room->id)->values();
+        return $room;
+    });
+
+    return Inertia::render('RoomOverview', ['dashboardModus' => true, 'rooms' => $rooms, "teams" => Team::all()]);
 });
 
 Route::get('admin/login', static function () {

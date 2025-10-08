@@ -17,7 +17,7 @@ class LoginController extends Controller
             $request->session()->put('master_password_authenticated', true);
             $request->session()->regenerate();
 
-            return Inertia::location(route('team.index'));
+            return Inertia::location(route('room.index'));
         }
 
         return Inertia::render('AdminLogin', [

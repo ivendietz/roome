@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import type { Room } from "@types/Room";
-import type { Team } from "@types/Team";
+import type { Room } from "@/types/Room";
+import type { Team } from "@/types/Team";
 import RoomStatus from "@/Pages/RoomOverview/atoms/RoomCard/atoms/RoomStatus.vue";
 import RoomButton from "@/Pages/RoomOverview/atoms/RoomCard/atoms/RoomButton.vue";
 import {computed} from "vue";
@@ -31,7 +31,7 @@ const isFree = computed(() => {
         <div class="p-5 flex-grow">
             <div class="flex items-center justify-between">
                 <h3 class="text-xl font-bold text-[#343A40]">{{ room.name }}</h3>
-                <RoomStatus :max="room.max_capacity" :use="teams.length"></RoomStatus>
+                <RoomStatus :max="room.max_capacity" :use="teams.length ?? 0"></RoomStatus>
             </div>
             <div class="mt-2 text-gray-600 h-auto min-h-[40px] text-sm">
                 <p v-if="isFree" class="text-gray-500">Der Raum ist vollständig verfügbar.</p>
@@ -44,7 +44,7 @@ const isFree = computed(() => {
             </div>
         </div>
         <div v-if="showSelectButton" class="mt-4 p-5 pt-0">
-            <RoomButton :max="room.max_capacity" :use="teams.length" @click="emit('click')" />
+            <RoomButton :max="room.max_capacity" :use="teams.length ?? 0" @click="emit('click')" />
         </div>
     </div>
 </template>

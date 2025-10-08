@@ -1,15 +1,17 @@
 <script setup lang="ts">
-import RoomCard from '@/Pages/RoomOverview/atoms/RoomCard/RoomCard.vue';
+import RoomCard from './atoms/RoomCard/RoomCard.vue';
 import type { RoomWithTeams } from "@/types/Room";
+import type { Team } from "@/types/Team";
 import {computed, ref} from "vue";
 import Layout from "@components/Layout/Layout.vue";
 import {useDialog} from "@components/Dialog/useDialog";
-import TestDialog from "@/Pages/RoomOverview/atoms/TestDialog.vue";
+import TeamChooseDialog from "./atoms/TeamChooseDialog.vue";
 import {usePoll} from "@inertiajs/vue3";
 
 const props = defineProps<{
     dashboardModus: boolean,
     rooms: RoomWithTeams[],
+    teams: Team[],
 }>();
 
 usePoll(10000);
@@ -28,6 +30,18 @@ const standardRooms = computed(() => {
     return aktiveRooms.value.filter(room => !room.can_set_custom_place);
 });
 
+const mapTeams = computed(() => {
+    let options: {key: string, label: string}[];
+    options = props.teams.map(team => ({ key: team.id.toString(), label: team.name }));
+    options = options.sort((a, b) => a.label.localeCompare(b.label));
+    return options;
+})
+
+const openChooseTeamDialog = (room: RoomWithTeams) => {
+    const teamsOptions = mapTeams.value.filter(option => !room.teams.some(team => team.id.toString() === option.key));
+    openDialog('Team auswählen', TeamChooseDialog, { room: room, teams:  teamsOptions, withPlace: room.can_set_custom_place}, true);
+};
+
 </script>
 
 <template>
@@ -43,7 +57,7 @@ const standardRooms = computed(() => {
                 <!-- Raster Layout: Responsive von 1 bis 4 Spalten -->
                 <div id="standard-rooms-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
 
-                    <RoomCard v-for="room in standardRooms" :room="room" :teams="room.teams" :showSelectButton="!dashboardModus" @click="openDialog('Test ' + room.name, TestDialog, false)" />
+                    <RoomCard v-for="room in standardRooms" :room="room" :teams="room.teams ?? []" :showSelectButton="!dashboardModus" @click="openChooseTeamDialog(room)" />
 
                 </div>
             </div>
@@ -54,7 +68,7 @@ const standardRooms = computed(() => {
                 <p v-if="!dashboardModus" class="text-gray-600 mb-4">Hier können Sie einen Ort eintragen, der nicht in der Liste enthalten ist (z.B. Mensa, Bibliothek).</p>
                 <div id="custom-rooms-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
 
-                    <RoomCard v-for="room in customPlaceRooms" :room="room" :teams="room.teams" showCustomPlace :showSelectButton="!dashboardModus" />
+                    <RoomCard v-for="room in customPlaceRooms" :room="room" :teams="room.teams" showCustomPlace :showSelectButton="!dashboardModus" @click="openChooseTeamDialog(room)" />
 
                 </div>
             </div>

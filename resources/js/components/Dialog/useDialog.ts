@@ -1,10 +1,10 @@
-import { ref, type Component } from "vue";
+import { shallowRef, type Component } from "vue";
 
-const isOpen = ref(false);
-const closeOnBackdropClick = ref(true);
-const dialogTitle = ref("");
-const dialogContent = ref<Component | null>(null);
-const dialogProps = ref({});
+const isOpen = shallowRef(false);
+const closeOnBackdropClick = shallowRef(true);
+const dialogTitle = shallowRef("");
+const dialogContent = shallowRef<Component | null>(null);
+const dialogProps = shallowRef({});
 
 export function useDialog() {
 

@@ -9,7 +9,7 @@ class Team extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['name', 'room_id'];
+    protected $fillable = ['name', 'room_id', 'place'];
 
     public function room()
     {

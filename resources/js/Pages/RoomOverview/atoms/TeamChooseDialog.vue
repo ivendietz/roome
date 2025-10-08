@@ -14,8 +14,8 @@ const form = useForm({
 });
 
 const updateTeam = () => {
-    form.post(`/`, {
-        onFinish: () => closeDialog(),
+    form.put('/update', {
+        onSuccess: () => closeDialog()
     });
 };
 </script>
@@ -25,6 +25,9 @@ const updateTeam = () => {
         <p class="text-sm text-gray-500 text-center">
             Bitte wählen Sie Ihr Team aus, um es in den Raum <b>{{ dialogProps.room.name }}</b> einzutragen.
         </p>
+        <div v-if="form.errors.place" class="text-red-600">
+            {{ form.errors.place }}
+        </div>
         <RSelect class="mt-3" v-model="form.team_id" label="Teams" placeholder="Bitte ein Team wählen" :options="dialogProps.teams" />
         <RInput v-if="dialogProps.withPlace" v-model="form.place" label="Ort"/>
     </div>

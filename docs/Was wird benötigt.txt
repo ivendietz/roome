@@ -25,6 +25,8 @@ Scrum im vergleich zu Wasserfall (Eine Folie)
 
 Open vs Closed:
 Alles
-Could Have (Dänemark Beispiel mit Windows)
+Could Have (Dänemark Beispiel mit Windows) Beispiel SH -> 
+https://www.heise.de/news/Schleswig-Holsteins-E-Mail-Systeme-auf-Open-Source-umgestellt-10733720.html
 Mini Schwenk 
 Eine Folie
+

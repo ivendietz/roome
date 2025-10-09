@@ -3,7 +3,6 @@
 namespace Tests\Unit;
 
 use App\Http\Middleware\MasterPasswordCheck;
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use Symfony\Component\HttpFoundation\Response;
 use Tests\TestCase;
@@ -15,7 +14,7 @@ class MasterPasswordCheckTest extends TestCase
         parent::setUp();
 
         Route::middleware(['web', MasterPasswordCheck::class])
-            ->get('/dummy', fn() => response('ok'));
+            ->get('/dummy', fn () => response('ok'));
     }
 
     public function test_allows_request_if_authenticated_in_session()

@@ -2,9 +2,7 @@
 
 namespace Tests\Unit\Rules;
 
-use App\Http\Middleware\MasterPasswordCheck;
 use App\Rules\IsMasterPassword;
-use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
 class IsMasterPasswordTest extends TestCase
@@ -19,7 +17,7 @@ class IsMasterPasswordTest extends TestCase
 
     public function test_passes_with_correct_master_password()
     {
-        $rule = new IsMasterPassword();
+        $rule = new IsMasterPassword;
 
         $errorMessage = null;
         $rule->validate('password', self::MASTER_PASSWORD, function ($message) use (&$errorMessage) {
@@ -31,7 +29,7 @@ class IsMasterPasswordTest extends TestCase
 
     public function test_fails_with_incorrect_master_password()
     {
-        $rule = new IsMasterPassword();
+        $rule = new IsMasterPassword;
 
         $errorMessage = null;
         $rule->validate('password', self::MASTER_PASSWORD.'adsdsads', function ($message) use (&$errorMessage) {

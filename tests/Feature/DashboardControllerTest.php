@@ -20,8 +20,7 @@ class DashboardControllerTest extends TestCase
         $response = $this->get(route('dashboard'));
 
         $response->assertStatus(200)
-            ->assertInertia(fn(AssertableInertia $page) =>
-            $page->component('RoomOverview/RoomOverview')
+            ->assertInertia(fn (AssertableInertia $page) => $page->component('RoomOverview/RoomOverview')
                 ->where('dashboardModus', false)
                 ->has('rooms')
                 ->has('teams')
@@ -33,7 +32,7 @@ class DashboardControllerTest extends TestCase
         $response = $this->get(route('dashboard.dashboardMode'));
 
         $response->assertStatus(200)
-            ->assertInertia(fn(AssertableInertia $page) => $page->component('RoomOverview/RoomOverview')
+            ->assertInertia(fn (AssertableInertia $page) => $page->component('RoomOverview/RoomOverview')
                 ->where('dashboardModus', true)
             );
     }

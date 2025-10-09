@@ -7,14 +7,14 @@ use Tests\TestCase;
 
 class ApiKeyMiddlewareTest extends TestCase
 {
-
     public const uri = 'api/dummy-endpoint';
+
     protected function setUp(): void
     {
         parent::setUp();
 
         Route::middleware(['api', \App\Http\Middleware\ApiKeyMiddleware::class])
-            ->get(self::uri, fn() => response()->json(['success' => true]));
+            ->get(self::uri, fn () => response()->json(['success' => true]));
     }
 
     public function test_request_fails_without_api_key()

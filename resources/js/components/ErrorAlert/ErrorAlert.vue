@@ -12,12 +12,24 @@ const errorMessages = (): string[] => {
 </script>
 
 <template>
-<Alert v-if="Object.keys(form.errors).length > 0" color="red" label="Fehler">
+  <Alert
+    v-if="Object.keys(form.errors).length > 0"
+    color="red"
+    label="Fehler"
+  >
     <template v-if="Object.keys(form.errors).length === 1">
-        <p>{{ errorMessages()[0] }}</p>
+      <p>{{ errorMessages()[0] }}</p>
     </template>
-    <ul v-else class="list-disc list-inside">
-        <li v-for="(message, index) in errorMessages()" :key="index">{{ message }}</li>
+    <ul
+      v-else
+      class="list-disc list-inside"
+    >
+      <li
+        v-for="(message, index) in errorMessages()"
+        :key="index"
+      >
+        {{ message }}
+      </li>
     </ul>
-</Alert>
+  </Alert>
 </template>

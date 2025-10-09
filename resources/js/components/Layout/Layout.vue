@@ -13,11 +13,14 @@ defineProps<{
 </script>
 
 <template>
-    <Head :title="pageTitel + ' - ' + appName" />
-    <MainNavbar :appName="isAdmin !== true ? appName : appName + ' Administration'" :isAdmin="isAdmin" />
-    <main class="flex-grow container mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <slot />
-    </main>
-    <Dialog></Dialog>
-    <MainFooter :appName="appName" />
+  <Head :title="pageTitel + ' - ' + appName" />
+  <MainNavbar
+    :app-name="isAdmin !== true ? appName : appName + ' Administration'"
+    :is-admin="isAdmin"
+  />
+  <main class="flex-grow container mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <slot />
+  </main>
+  <Dialog />
+  <MainFooter :app-name="appName" />
 </template>

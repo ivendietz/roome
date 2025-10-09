@@ -45,35 +45,71 @@ const openChooseTeamDialog = (room: RoomWithTeams) => {
 </script>
 
 <template>
-    <Layout page-titel="Raumübersicht">
-        <div class="mb-6">
-            <h2 class="text-3xl font-bold text-dark">Raumübersicht</h2>
-            <p v-if="!dashboardModus" class="mt-1 text-gray-600">Finden Sie einen freien Raum und tragen Sie Ihr Team ein.</p>
+  <Layout page-titel="Raumübersicht">
+    <div class="mb-6">
+      <h2 class="text-3xl font-bold text-dark">
+        Raumübersicht
+      </h2>
+      <p
+        v-if="!dashboardModus"
+        class="mt-1 text-gray-600"
+      >
+        Finden Sie einen freien Raum und tragen Sie Ihr Team ein.
+      </p>
+    </div>
+    <div
+      id="room-grid"
+      class="space-y-8"
+    >
+      <!-- Standard Rooms Section -->
+      <div id="standard-rooms-section">
+        <h3 class="text-2xl font-semibold text-dark mb-4">
+          Standardräume
+        </h3>
+        <!-- Raster Layout: Responsive von 1 bis 4 Spalten -->
+        <div
+          id="standard-rooms-grid"
+          class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"
+        >
+          <RoomCard
+            v-for="room in standardRooms"
+            :key="room.id"
+            :room="room"
+            :teams="room.teams ?? []"
+            :show-select-button="!dashboardModus"
+            @click="openChooseTeamDialog(room)"
+          />
         </div>
-        <div id="room-grid" class="space-y-8">
-            <!-- Standard Rooms Section -->
-            <div id="standard-rooms-section">
-                <h3 class="text-2xl font-semibold text-dark mb-4">Standardräume</h3>
-                <!-- Raster Layout: Responsive von 1 bis 4 Spalten -->
-                <div id="standard-rooms-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+      </div>
 
-                    <RoomCard v-for="room in standardRooms" :room="room" :teams="room.teams ?? []" :showSelectButton="!dashboardModus" @click="openChooseTeamDialog(room)" />
-
-                </div>
-            </div>
-
-            <!-- Custom Locations Section -->
-            <div id="custom-rooms-section">
-                <h3 class="text-2xl font-semibold text-dark mb-4">Andere Lernort</h3>
-                <p v-if="!dashboardModus" class="text-gray-600 mb-4">Hier können Sie einen Ort eintragen, der nicht in der Liste enthalten ist (z.B. Mensa, Bibliothek).</p>
-                <div id="custom-rooms-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-
-                    <RoomCard v-for="room in customPlaceRooms" :room="room" :teams="room.teams" showCustomPlace :showSelectButton="!dashboardModus" @click="openChooseTeamDialog(room)" />
-
-                </div>
-            </div>
+      <!-- Custom Locations Section -->
+      <div id="custom-rooms-section">
+        <h3 class="text-2xl font-semibold text-dark mb-4">
+          Andere Lernort
+        </h3>
+        <p
+          v-if="!dashboardModus"
+          class="text-gray-600 mb-4"
+        >
+          Hier können Sie einen Ort eintragen, der nicht in der Liste enthalten ist (z.B. Mensa, Bibliothek).
+        </p>
+        <div
+          id="custom-rooms-grid"
+          class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"
+        >
+          <RoomCard
+            v-for="room in customPlaceRooms"
+            :key="room.id"
+            :room="room"
+            :teams="room.teams"
+            show-custom-place
+            :show-select-button="!dashboardModus"
+            @click="openChooseTeamDialog(room)"
+          />
         </div>
-    </Layout>
+      </div>
+    </div>
+  </Layout>
 </template>
 
 <style scoped>

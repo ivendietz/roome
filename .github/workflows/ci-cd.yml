@@ -114,3 +114,6 @@ jobs:
 
       - name: 🧪 Führe PHPStan aus
         run: vendor/bin/phpstan analyse
+
+      - name: 🧪 Führe ESLint aus
+        run: npm run lint

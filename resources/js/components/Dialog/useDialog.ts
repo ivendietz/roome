@@ -26,7 +26,7 @@ export function useDialog() {
     }
 
     const openSuccessDialog = (message: string) => {
-        openDialog("Erfolgreich!", SuccessDialog, { message: "Das Team wurde erfolgreich aktualisiert."}, true);
+        openDialog("Erfolgreich!", SuccessDialog, { 'message': message }, true);
     }
 
     return {

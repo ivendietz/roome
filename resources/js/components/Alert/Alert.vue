@@ -13,10 +13,14 @@ const colorClass = computed(() => {
 </script>
 
 <template>
-    <div
-         :class="['px-4 py-3 rounded relative', colorClass]"
-         role="alert">
-        <strong v-if="label" class="font-bold">{{ label }}:</strong>
-        <span class="block sm:inline ml-2"><slot /></span>
-    </div>
+  <div
+    :class="['px-4 py-3 rounded relative', colorClass]"
+    role="alert"
+  >
+    <strong
+      v-if="label"
+      class="font-bold"
+    >{{ label }}:</strong>
+    <span class="block sm:inline ml-2"><slot /></span>
+  </div>
 </template>

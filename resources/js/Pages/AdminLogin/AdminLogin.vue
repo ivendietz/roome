@@ -21,25 +21,39 @@ const updateRoom = () => {
 
 
 <template>
-    <Layout page-titel="Login">
-        <div class="mb-6 max-w-2xl mx-auto">
-            <h2 class="text-3xl font-bold text-dark">Login</h2>
-            <p class="mt-1 text-gray-600">Melden Sie sich für die Administration an.</p>
-        </div>
-        <div class="bg-white shadow-xl rounded-xl p-6 sm:p-8 lg:p-10 max-w-2xl mx-auto">
-            <ErrorAlert :form="form" />
-            <form class="space-y-6" @submit.prevent="updateRoom">
+  <Layout page-titel="Login">
+    <div class="mb-6 max-w-2xl mx-auto">
+      <h2 class="text-3xl font-bold text-dark">
+        Login
+      </h2>
+      <p class="mt-1 text-gray-600">
+        Melden Sie sich für die Administration an.
+      </p>
+    </div>
+    <div class="bg-white shadow-xl rounded-xl p-6 sm:p-8 lg:p-10 max-w-2xl mx-auto">
+      <ErrorAlert :form="form" />
+      <form
+        class="space-y-6"
+        @submit.prevent="updateRoom"
+      >
+        <RInput
+          v-model="form.password"
+          type="password"
+          label="Passwort"
+        />
 
-                <RInput v-model="form.password" type="password" label="Passwort" />
-
-                <div class="pt-6">
-                    <RButton type="submit" color="primary" :icon="SubmitIcon">
-                        Anmelden
-                    </RButton>
-                </div>
-            </form>
+        <div class="pt-6">
+          <RButton
+            type="submit"
+            color="primary"
+            :icon="SubmitIcon"
+          >
+            Anmelden
+          </RButton>
         </div>
-    </Layout>
+      </form>
+    </div>
+  </Layout>
 </template>
 
 <style scoped>

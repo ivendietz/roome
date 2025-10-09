@@ -25,22 +25,39 @@ const updateTeam = () => {
 </script>
 
 <template>
-    <Layout page-titel="Raum bearbeiten" isAdmin>
-        <div class="mb-6 max-w-2xl mx-auto">
-            <h2 class="text-3xl font-bold text-dark">Team erstellen</h2>
-            <p class="mt-1 text-gray-600">Erstellen Sie die Details für einen neues Team.</p>
-        </div>
-        <div class="bg-white shadow-xl rounded-xl p-6 sm:p-8 lg:p-10 max-w-2xl mx-auto">
-            <ErrorAlert :form="form" />
-            <form class="space-y-6" @submit.prevent="updateTeam">
-                <RInput v-model="form.name" label="Teamname" />
+  <Layout
+    page-titel="Raum bearbeiten"
+    is-admin
+  >
+    <div class="mb-6 max-w-2xl mx-auto">
+      <h2 class="text-3xl font-bold text-dark">
+        Team erstellen
+      </h2>
+      <p class="mt-1 text-gray-600">
+        Erstellen Sie die Details für einen neues Team.
+      </p>
+    </div>
+    <div class="bg-white shadow-xl rounded-xl p-6 sm:p-8 lg:p-10 max-w-2xl mx-auto">
+      <ErrorAlert :form="form" />
+      <form
+        class="space-y-6"
+        @submit.prevent="updateTeam"
+      >
+        <RInput
+          v-model="form.name"
+          label="Teamname"
+        />
 
-                <div class="pt-6">
-                    <RButton type="submit" color="primary" :icon="PlusIcon">
-                        Team erstellen
-                    </RButton>
-                </div>
-            </form>
+        <div class="pt-6">
+          <RButton
+            type="submit"
+            color="primary"
+            :icon="PlusIcon"
+          >
+            Team erstellen
+          </RButton>
         </div>
-    </Layout>
+      </form>
+    </div>
+  </Layout>
 </template>

@@ -4,7 +4,7 @@ import { createInertiaApp } from '@inertiajs/vue3';
 // @ts-expect-error: Vite import.meta.glob is not typed by default
 const pages = import.meta.glob('./Pages/**/*.vue');
 
-createInertiaApp({
+await createInertiaApp({
     resolve: async name => {
         const match = Object.keys(pages).find(path => path.endsWith(`/${name}.vue`));
         if (match) {

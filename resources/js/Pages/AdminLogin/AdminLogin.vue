@@ -3,8 +3,8 @@ import RButton from "@components/inputs/RButton/RButton.vue";
 import SubmitIcon from "@components/icons/SubmitIcon.vue";
 import Layout from "@components/Layout/Layout.vue";
 import RInput from "@components/inputs/RInput/RInput.vue";
-import { useForm } from "@inertiajs/vue3";
-import Alert from "@components/Alert/Alert.vue";
+import {useForm} from "@inertiajs/vue3";
+import ErrorAlert from "@components/ErrorAlert/ErrorAlert.vue";
 
 const form = useForm({
     password: '',
@@ -27,7 +27,7 @@ const updateRoom = () => {
             <p class="mt-1 text-gray-600">Melden Sie sich für die Administration an.</p>
         </div>
         <div class="bg-white shadow-xl rounded-xl p-6 sm:p-8 lg:p-10 max-w-2xl mx-auto">
-            <Alert v-if="$page.props.errors" class="mb-4" color="red" label="Fehler">{{ $page.props.errors }}</Alert>
+            <ErrorAlert :form="form" />
             <form class="space-y-6" @submit.prevent="updateRoom">
 
                 <RInput v-model="form.password" type="password" label="Passwort" />

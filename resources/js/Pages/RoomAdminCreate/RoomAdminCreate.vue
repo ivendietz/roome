@@ -3,12 +3,12 @@ import RButton from "@components/inputs/RButton/RButton.vue";
 import Layout from "@components/Layout/Layout.vue";
 import RSwitch from "@components/inputs/RSwitch/RSwitch.vue";
 import RInput from "@components/inputs/RInput/RInput.vue";
-import { useDialog } from "@components/Dialog/useDialog";
-import { useForm } from "@inertiajs/vue3";
-import TestDialog from "@/Pages/RoomOverview/atoms/TestDialog.vue";
+import {useDialog} from "@components/Dialog/useDialog";
+import {useForm} from "@inertiajs/vue3";
 import PlusIcon from "@components/icons/PlusIcon.vue";
+import ErrorAlert from "@components/ErrorAlert/ErrorAlert.vue";
 
-const { openDialog } = useDialog();
+const { openSuccessDialog } = useDialog();
 
 const form = useForm({
     name: '',
@@ -21,9 +21,8 @@ const updateRoom = () => {
     form.post(`/admin/room/create`, {
         preserveScroll: true,
         preserveState: true,
-        only: ['room'],
         onSuccess: () => {
-            openDialog("Raum erfolgreich aktualisiert", TestDialog);
+            openSuccessDialog("Das Team wurde erfolgreich erstelltt.");
         },
     });
 };
@@ -37,6 +36,7 @@ const updateRoom = () => {
         </div>
         <div class="bg-white shadow-xl rounded-xl p-6 sm:p-8 lg:p-10 max-w-2xl mx-auto">
             <form class="space-y-6" @submit.prevent="updateRoom">
+                <ErrorAlert :form="form" />
                 <RInput v-model="form.name" label="Raumname" />
                 <RInput v-model="form.max_capacity" type="number" label="Maximale Team Kapazität" />
 

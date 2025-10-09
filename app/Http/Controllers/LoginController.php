@@ -2,27 +2,20 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\LoginRequest;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 
 class LoginController extends Controller
 {
-    public function login(Request $request)
+    public function login(LoginRequest $request)
     {
-        $request->validate(['password' => 'required']);
+        $request->validated();
 
-        $masterPassword = config('app.master_admin_password');
+        $request->session()->put('master_password_authenticated', true);
+        $request->session()->regenerate();
 
-        if ($request->input('password') === $masterPassword) {
-            $request->session()->put('master_password_authenticated', true);
-            $request->session()->regenerate();
-
-            return Inertia::location(route('room.index'));
-        }
-
-        return Inertia::render('AdminLogin', [
-            'errors' => 'Falsches Passwort, bitte erneut versuchen.',
-        ]);
+        return Inertia::location(route('room.index'));
     }
 
     public function logout(Request $request)

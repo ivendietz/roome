@@ -31,6 +31,7 @@ export default [
                 setInterval: "readonly",
                 clearInterval: "readonly",
                 process: "readonly",
+                console: "readonly",
                 Buffer: "readonly",
             },
         },

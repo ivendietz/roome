@@ -52,6 +52,9 @@ jobs:
       - name: 🧹 Run Laravel Pint
         run: ./vendor/bin/pint --test
 
+      - name: 🚀 Start Vite Dev Server
+        run: npm run dev &
+
       - name: 🧪 Run PHPUnit
         run: vendor/bin/phpunit
 

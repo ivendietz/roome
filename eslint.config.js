@@ -1,4 +1,3 @@
-// eslint.config.js
 import js from "@eslint/js";
 import tseslint from "typescript-eslint";
 import vue from "eslint-plugin-vue";
@@ -25,15 +24,12 @@ export default [
                 sourceType: "module",
             },
             globals: {
-                // Browser-Globals
                 window: "readonly",
                 document: "readonly",
                 setTimeout: "readonly",
                 clearTimeout: "readonly",
                 setInterval: "readonly",
                 clearInterval: "readonly",
-                console: "readonly",
-                // Node-Globals
                 process: "readonly",
                 Buffer: "readonly",
             },
@@ -45,16 +41,6 @@ export default [
         rules: {
             "no-unused-vars": ["warn", { argsIgnorePattern: "^_" }],
             "vue/multi-word-component-names": "off",
-            "vue/no-v-html": "off",
-            "@typescript-eslint/consistent-type-imports": [
-                "warn",
-                { prefer: "type-imports", disallowTypeAnnotations: false },
-            ],
-            "@typescript-eslint/no-unsafe-assignment": "off",
-            "@typescript-eslint/no-unsafe-call": "off",
-            "@typescript-eslint/no-unsafe-member-access": "off",
-            "@typescript-eslint/no-unsafe-return": "off",
-            "@typescript-eslint/no-floating-promises": "warn",
         },
     },
 ];

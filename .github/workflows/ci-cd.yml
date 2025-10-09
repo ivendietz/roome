@@ -9,21 +9,19 @@ on:
 env:
   DB_CONNECTION: sqlite
 
+# ---------------------------
+# Backend Tests
+# ---------------------------
 jobs:
-  # ---------------------------
-  # Backend + Frontend Tests für PRs
-  # ---------------------------
-  tests:
-    name: Run Tests
+  backend_tests:
+    name: Backend Tests
     runs-on: ubuntu-latest
 
     steps:
       - name: 📥 Checkout Code
         uses: actions/checkout@v4
 
-      # ---------------------------
       # PHP & Composer Setup
-      # ---------------------------
       - name: ⚙️ Setup PHP
         uses: shivammathur/setup-php@v2
         with:
@@ -52,12 +50,37 @@ jobs:
       - name: 🔨 Run Migrations
         run: php artisan migrate --force
 
-      - name: 🧹 Laravel Pint (Code Linter)
+      # Mock Vite manifest für Feature-Tests
+      - name: 🔧 Prepare Vite manifest for CI
+        run: |
+          mkdir -p public/build
+          echo "{}" > public/build/manifest.json
+
+      # Code Quality & Unit Tests
+      - name: 🧹 Laravel Pint
         run: ./vendor/bin/pint --test
 
-      # ---------------------------
-      # Node.js & Frontend Setup für Feature-Tests
-      # ---------------------------
+      - name: 🧪 Run PHPUnit
+        run: vendor/bin/phpunit
+
+      - name: 🧪 Run PHPStan
+        run: vendor/bin/phpstan analyse
+
+      # Clean up mock manifest
+      - name: 🧹 Cleanup mock Vite manifest
+        run: rm -rf public/build
+
+  # ---------------------------
+  # Frontend Tests
+  # ---------------------------
+  frontend_tests:
+    name: Frontend Tests
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: 📥 Checkout Code
+        uses: actions/checkout@v4
+
       - name: 🟢 Setup Node.js
         uses: actions/setup-node@v4
         with:
@@ -73,35 +96,29 @@ jobs:
       - name: 💾 Install NPM Dependencies
         run: npm ci
 
-      # Start Vite Dev Server für Feature-Tests
-      - name: 🚀 Start Vite Dev Server
-        run: npm run dev &
-
-      - name: 🧪 Run PHPUnit Tests
-        run: vendor/bin/phpunit
-
-      - name: 🧪 Run PHPStan
-        run: vendor/bin/phpstan analyse
-
-      - name: 💾 Run ESLint
+      - name: 🧪 Run ESLint
         run: npm run lint
 
+      - name: 💾 Save NPM Cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.npm
+          key: node-${{ hashFiles('**/package-lock.json') }}
+
   # ---------------------------
-  # Production Build (nur bei Push auf main)
+  # Production Build (nur Push auf main)
   # ---------------------------
   build_prod:
     name: Build Production
     runs-on: ubuntu-latest
-    needs: [tests]
+    needs: [backend_tests, frontend_tests]
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
 
     steps:
       - name: 📥 Checkout Code
         uses: actions/checkout@v4
 
-      # ---------------------------
       # Backend Build
-      # ---------------------------
       - name: ⚙️ Setup PHP
         uses: shivammathur/setup-php@v2
         with:
@@ -118,9 +135,7 @@ jobs:
           php artisan route:cache
           php artisan view:cache
 
-      # ---------------------------
       # Frontend Production Build
-      # ---------------------------
       - name: 🟢 Setup Node.js
         uses: actions/setup-node@v4
         with:
@@ -146,7 +161,7 @@ jobs:
             resources/css
 
   # ---------------------------
-  # Deploy (nur bei Push auf main)
+  # Deploy (nur Push auf main)
   # ---------------------------
   deploy:
     name: Deploy to Production Server
@@ -164,9 +179,7 @@ jobs:
           name: prod-build
           path: ./deploy
 
-      # ---------------------------
-      # .env aus GitHub Secrets erzeugen
-      # ---------------------------
+      # .env aus Secrets erzeugen
       - name: Generate Production .env
         run: |
           cat > ./deploy/.env <<EOL
@@ -184,9 +197,7 @@ jobs:
           DB_PASSWORD=${{ secrets.PROD_DB_PASSWORD }}
           EOL
 
-      # ---------------------------
-      # Migrationen auf Prod-DB
-      # ---------------------------
+      # Migrationen auf Prod DB
       - name: Run Production Migrations
         run: php artisan migrate --force
         working-directory: ./deploy

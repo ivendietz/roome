@@ -33,7 +33,7 @@ class DashboardController extends Controller
         $rooms = Room::with('teams')->get();
         $teams = Team::all();
 
-        return Inertia::render('RoomOverview', [
+        return Inertia::render('RoomOverview/RoomOverview', [
             'dashboardModus' => $isDashboardMode,
             'rooms' => $rooms,
             'teams' => $teams,

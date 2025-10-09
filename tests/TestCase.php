@@ -14,7 +14,5 @@ abstract class TestCase extends BaseTestCase
     protected function setUp(): void
     {
         parent::setUp();
-        Room::factory(5)->create();
-        Team::factory(5)->create();
     }
 }

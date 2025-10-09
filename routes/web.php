@@ -8,7 +8,7 @@ use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
 Route::get('/', [DashboardController::class, 'viewMode'])->name('dashboard');
-Route::get('/dashboard', [DashboardController::class, 'dashboardMode']);
+Route::get('/dashboard', [DashboardController::class, 'dashboardMode'])->name('dashboard.dashboardMode');
 Route::put('/update', [DashboardController::class, 'update'])->name('dashboard.update');
 
 Route::get('admin/login', static function () {

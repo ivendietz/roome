@@ -112,3 +112,5 @@ jobs:
       - name: 🧪 Führe Unit & Feature Tests (PHPUnit) aus
         run: vendor/bin/phpunit
 
+      - name: 🧪 Führe PHPStan aus
+        run: vendor/bin/phpstan analyse

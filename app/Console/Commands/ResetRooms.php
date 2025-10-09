@@ -24,7 +24,7 @@ class ResetRooms extends Command
     /**
      * Execute the console command.
      */
-    public function handle()
+    public function handle(): void
     {
         Team::query()->update(['room_id' => null, 'place' => null]);
         $this->info('Alle Räume wurden erfolgreich zurückgesetzt!');

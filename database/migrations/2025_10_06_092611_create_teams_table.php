@@ -15,7 +15,7 @@ return new class extends Migration
             $table->id();
             $table->string('name')->unique();
             $table->string('place')->nullable()->default(null);
-            $table->foreignId('room_id')->nullable()->constrained('rooms')->onDelete('set null')->default(null);
+            $table->foreignId('room_id')->nullable()->default(null)->constrained('rooms')->onDelete('set null');
             $table->timestamps();
         });
     }

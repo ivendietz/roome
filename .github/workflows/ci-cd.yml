@@ -16,33 +16,49 @@ jobs:
     steps:
       - name: 📥 Checkout Code
         uses: actions/checkout@v4
+
       - name: ⚙️ Setup PHP
         uses: shivammathur/setup-php@v2
         with:
           php-version: '8.2'
           extensions: dom, curl, libxml, mbstring, zip, pdo_sqlite
           tools: composer:v2
+
       - name: 💾 Restore Composer Cache
         uses: actions/cache@v4
         with:
           path: vendor
           key: composer-${{ hashFiles('**/composer.lock') }}
+          restore-keys: composer-
+
       - name: 💾 Install Composer Dependencies
         run: composer install --prefer-dist --no-progress --no-suggest
+
       - name: 🔑 Generate .env & App Key
         run: |
           php -r "file_exists('.env') || copy('.env.example', '.env');"
           php artisan key:generate
+
       - name: 💾 Create SQLite DB
         run: touch database/database.sqlite
+
       - name: 🔨 Run Migrations
         run: php artisan migrate --force
+
       - name: 🧹 Laravel Pint
         run: ./vendor/bin/pint --test
+
       - name: 🧪 Run PHPUnit (Unit)
         run: vendor/bin/phpunit --testsuite=Unit
+
       - name: 🧪 Run PHPStan
         run: vendor/bin/phpstan analyse
+
+      - name: 💾 Save NPM Cache
+        uses: actions/cache@v4
+        with:
+          path: vendor
+          key: composer-${{ hashFiles('**/composer.lock') }}
 
   frontend_tests:
     name: Frontend Tests
@@ -50,19 +66,34 @@ jobs:
     steps:
       - name: 📥 Checkout Code
         uses: actions/checkout@v4
+
       - name: 🟢 Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 'lts/*'
+
       - name: 💾 Restore NPM Cache
         uses: actions/cache@v4
         with:
-          path: ~/.npm
+          path: |
+            ~/.npm
+            node_modules
           key: node-${{ hashFiles('**/package-lock.json') }}
+          restore-keys: node-
+
       - name: 💾 Install NPM Dependencies
         run: npm ci
+
       - name: 🧪 Run ESLint
         run: npm run lint
+
+      - name: 💾 Save NPM Cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.npm
+            node_modules
+          key: node-${{ hashFiles('**/package-lock.json') }}
 
   feature_tests:
     name: Feature Tests
@@ -71,26 +102,49 @@ jobs:
     steps:
       - name: 📥 Checkout Code
         uses: actions/checkout@v4
+
       - name: ⚙️ Setup PHP
         uses: shivammathur/setup-php@v2
         with:
           php-version: '8.2'
           extensions: dom, curl, libxml, mbstring, zip, pdo_sqlite
           tools: composer:v2
+
+      - name: 💾 Restore Composer Cache
+        uses: actions/cache@v4
+        with:
+          path: vendor
+          key: composer-${{ hashFiles('**/composer.lock') }}
+          restore-keys: composer-
+
       - name: 💾 Install Composer Dependencies
         run: composer install --prefer-dist --no-progress --no-suggest
+
       - name: 🔑 Generate .env & App Key
         run: |
           php -r "file_exists('.env') || copy('.env.example', '.env');"
           php artisan key:generate
+
       - name: 💾 Create SQLite DB
         run: touch database/database.sqlite
+
       - name: 🔨 Run Migrations
         run: php artisan migrate --force
+
+      - name: 💾 Restore NPM Cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.npm
+            node_modules
+          key: node-${{ hashFiles('**/package-lock.json') }}
+          restore-keys: node-
+
       - name: 🏗️ Build Frontend for Tests
         run: npm ci && npm run build
         env:
           NODE_ENV: development
+
       - name: 🧪 Run Feature Tests
         run: vendor/bin/phpunit --testsuite=Feature
 
@@ -102,67 +156,52 @@ jobs:
     steps:
       - name: 📥 Checkout Code
         uses: actions/checkout@v4
+
       - name: ⚙️ Setup PHP
         uses: shivammathur/setup-php@v2
         with:
           php-version: '8.2'
           extensions: dom, curl, libxml, mbstring, zip
           tools: composer:v2
+
       - name: 💾 Restore Composer Cache
         uses: actions/cache@v4
         with:
           path: vendor
           key: composer-${{ hashFiles('**/composer.lock') }}
+          restore-keys: composer-
+
       - name: 💾 Restore NPM Cache
         uses: actions/cache@v4
         with:
-          path: ~/.npm
+          path: |
+            ~/.npm
+            node_modules
           key: node-${{ hashFiles('**/package-lock.json') }}
+          restore-keys: node-
+
       - name: 💾 Install Composer Dependencies
         run: composer install --prefer-dist --no-progress --no-suggest --optimize-autoloader
+
       - name: 🔹 Cache Config, Routes, Views
         run: |
           php artisan config:cache
           php artisan route:cache
           php artisan view:cache
+
       - name: 🟢 Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 'lts/*'
+
       - name: 💾 Install NPM Dependencies
         run: npm ci
+
       - name: 🏗️ Build Frontend for Production
         run: npm run build
         env:
           NODE_ENV: production
-      - name: Generate Production .env
-        run: |
-          cat > .env <<EOL
-          APP_NAME=Laravel
-          APP_ENV=production
-          APP_KEY=${{ secrets.APP_KEY }}
-          APP_DEBUG=false
-          APP_URL=${{ secrets.APP_URL }}
-          DB_CONNECTION=mysql
-          DB_HOST=${{ secrets.PROD_DB_HOST }}
-          DB_PORT=${{ secrets.PROD_DB_PORT }}
-          DB_DATABASE=${{ secrets.PROD_DB_NAME }}
-          DB_USERNAME=${{ secrets.PROD_DB_USER }}
-          DB_PASSWORD=${{ secrets.PROD_DB_PASSWORD }}
-          EOL
-      - name: Run Production Migrations
-        run: php artisan migrate --force
-        env:
-          DB_CONNECTION: mysql
-          DB_HOST: ${{ secrets.PROD_DB_HOST }}
-          DB_PORT: ${{ secrets.PROD_DB_PORT }}
-          DB_DATABASE: ${{ secrets.PROD_DB_NAME }}
-          DB_USERNAME: ${{ secrets.PROD_DB_USER }}
-          DB_PASSWORD: ${{ secrets.PROD_DB_PASSWORD }}
-          APP_ENV: production
-          APP_KEY: ${{ secrets.APP_KEY }}
-          APP_DEBUG: false
-          APP_URL: ${{ secrets.APP_URL }}
+
       - name: 🚀 Deploy Simulation
         run: |
           echo "Deploy erfolgreich! 🚀"

@@ -11,19 +11,17 @@ env:
 
 jobs:
   # ---------------------------
-  # Backend + Frontend Tests für PRs
+  # Backend Tests
   # ---------------------------
-  tests:
-    name: Run Tests
+  backend_tests:
+    name: Backend Tests
     runs-on: ubuntu-latest
 
     steps:
       - name: 📥 Checkout Code
         uses: actions/checkout@v4
 
-      # ---------------------------
       # PHP & Composer Setup
-      # ---------------------------
       - name: ⚙️ Setup PHP
         uses: shivammathur/setup-php@v2
         with:
@@ -41,6 +39,7 @@ jobs:
       - name: 💾 Install Composer Dependencies
         run: composer install --prefer-dist --no-progress --no-suggest
 
+      # Env + SQLite nur für Tests
       - name: 🔑 Generate .env for Tests
         run: |
           php -r "file_exists('.env') || copy('.env.example', '.env');"
@@ -49,15 +48,30 @@ jobs:
       - name: 💾 Create SQLite DB
         run: touch database/database.sqlite
 
-      - name: 🔨 Run Migrations
+      - name: 🔨 Run DB Migrations
         run: php artisan migrate --force
 
-      - name: 🧹 Laravel Pint (Code Linter)
+      # Code Quality & Unit Tests
+      - name: 🧹 Laravel Pint
         run: ./vendor/bin/pint --test
 
-      # ---------------------------
-      # Node.js & Frontend Setup für Feature-Tests
-      # ---------------------------
+      - name: 🧪 Run PHPUnit
+        run: vendor/bin/phpunit --testsuite=Unit
+
+      - name: 🧪 Run PHPStan
+        run: vendor/bin/phpstan analyse
+
+  # ---------------------------
+  # Frontend Tests
+  # ---------------------------
+  frontend_tests:
+    name: Frontend Tests
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: 📥 Checkout Code
+        uses: actions/checkout@v4
+
       - name: 🟢 Setup Node.js
         uses: actions/setup-node@v4
         with:
@@ -73,35 +87,29 @@ jobs:
       - name: 💾 Install NPM Dependencies
         run: npm ci
 
-      # Start Vite Dev Server für Feature-Tests
-      - name: 🚀 Start Vite Dev Server
-        run: npm run dev &
-
-      - name: 🧪 Run PHPUnit Tests
-        run: vendor/bin/phpunit
-
-      - name: 🧪 Run PHPStan
-        run: vendor/bin/phpstan analyse
-
-      - name: 💾 Run ESLint
+      - name: 🧪 Run ESLint
         run: npm run lint
 
+      - name: 💾 Save NPM Cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.npm
+          key: node-${{ hashFiles('**/package-lock.json') }}
+
   # ---------------------------
-  # Production Build (nur bei Push auf main)
+  # Build Production (nur Push auf main)
   # ---------------------------
   build_prod:
     name: Build Production
     runs-on: ubuntu-latest
-    needs: [tests]
+    needs: [backend_tests, frontend_tests]
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
 
     steps:
       - name: 📥 Checkout Code
         uses: actions/checkout@v4
 
-      # ---------------------------
       # Backend Build
-      # ---------------------------
       - name: ⚙️ Setup PHP
         uses: shivammathur/setup-php@v2
         with:
@@ -118,9 +126,7 @@ jobs:
           php artisan route:cache
           php artisan view:cache
 
-      # ---------------------------
       # Frontend Production Build
-      # ---------------------------
       - name: 🟢 Setup Node.js
         uses: actions/setup-node@v4
         with:
@@ -146,7 +152,45 @@ jobs:
             resources/css
 
   # ---------------------------
-  # Deploy (nur bei Push auf main)
+  # Feature Tests (laufen gegen Production Build)
+  # ---------------------------
+  feature_tests:
+    name: Feature Tests
+    runs-on: ubuntu-latest
+    needs: [build_prod]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+
+    steps:
+      - name: 📥 Checkout Code
+        uses: actions/checkout@v4
+
+      - name: 💾 Download Production Build Artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: prod-build
+          path: ./deploy
+
+      # Env + SQLite für Feature-Tests
+      - name: 🔑 Generate .env
+        run: |
+          cp ./deploy/.env.example ./deploy/.env
+          php -r "file_exists('./deploy/.env') || copy('./deploy/.env.example', './deploy/.env');"
+          php artisan key:generate
+        working-directory: ./deploy
+
+      - name: 💾 Create SQLite DB
+        run: touch ./deploy/database/database.sqlite
+
+      - name: 🔨 Run Migrations
+        run: php artisan migrate --force
+        working-directory: ./deploy
+
+      - name: 🏗️ Run Feature Tests
+        run: vendor/bin/phpunit --testsuite=Feature
+        working-directory: ./deploy
+
+  # ---------------------------
+  # Deploy (nur Push auf main)
   # ---------------------------
   deploy:
     name: Deploy to Production Server
@@ -164,9 +208,6 @@ jobs:
           name: prod-build
           path: ./deploy
 
-      # ---------------------------
-      # .env aus GitHub Secrets erzeugen
-      # ---------------------------
       - name: Generate Production .env
         run: |
           cat > ./deploy/.env <<EOL
@@ -184,9 +225,6 @@ jobs:
           DB_PASSWORD=${{ secrets.PROD_DB_PASSWORD }}
           EOL
 
-      # ---------------------------
-      # Migrationen auf Prod-DB
-      # ---------------------------
       - name: Run Production Migrations
         run: php artisan migrate --force
         working-directory: ./deploy
@@ -203,6 +241,4 @@ jobs:
           APP_URL: ${{ secrets.APP_URL }}
 
       - name: 🚀 Deploy Simulation
-        run: |
-          echo "Deploy erfolgreich! 🚀"
-          echo "Production-Build ist bereit in ./deploy"
+        run: echo "Deploy erfolgreich! 🚀"

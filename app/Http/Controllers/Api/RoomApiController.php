@@ -6,10 +6,8 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\CreateRoomRequest;
 use App\Http\Requests\UpdateRoomRequest;
 use App\Models\Room;
-use Illuminate\Contracts\Routing\ResponseFactory;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Http\Response;
-use LaravelIdea\Helper\App\Models\_IH_Room_C;
 
 /**
  * @authenticated

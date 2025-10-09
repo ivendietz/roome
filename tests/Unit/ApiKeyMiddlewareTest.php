@@ -8,6 +8,7 @@ use Tests\TestCase;
 class ApiKeyMiddlewareTest extends TestCase
 {
     public const uri = 'api/dummy-endpoint';
+
     public const API_KEY = 'supersecret';
 
     protected function setUp(): void
@@ -32,7 +33,7 @@ class ApiKeyMiddlewareTest extends TestCase
     public function test_request_fails_with_wrong_api_key()
     {
         $response = $this->withHeaders([
-            'X-API-KEY' => self::API_KEY . 'wrong',
+            'X-API-KEY' => self::API_KEY.'wrong',
         ])->getJson(self::uri);
 
         $response->assertStatus(401);

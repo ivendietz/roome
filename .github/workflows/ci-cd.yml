@@ -59,7 +59,7 @@ jobs:
         run: vendor/bin/phpstan analyse
 
       - name: 💾 Upload Composer Vendor Artifact
-        uses: actions/upload-artifact@v3
+        uses: actions/upload-artifact@v4
         with:
           name: composer-vendor
           path: vendor
@@ -94,7 +94,7 @@ jobs:
         run: npm run lint
 
       - name: 💾 Upload Node Modules Artifact
-        uses: actions/upload-artifact@v3
+        uses: actions/upload-artifact@v4
         with:
           name: node-modules
           path: node_modules
@@ -123,7 +123,7 @@ jobs:
           tools: composer:v2
 
       - name: 💾 Download Composer Artifact
-        uses: actions/download-artifact@v3
+        uses: actions/download-artifact@v4
         with:
           name: composer-vendor
           path: vendor
@@ -146,7 +146,7 @@ jobs:
           node-version: 'lts/*'
 
       - name: 💾 Download Node Modules Artifact
-        uses: actions/download-artifact@v3
+        uses: actions/download-artifact@v4
         with:
           name: node-modules
           path: node_modules
@@ -158,7 +158,7 @@ jobs:
           NODE_ENV: production
 
       - name: 💾 Upload Production Build Artifact
-        uses: actions/upload-artifact@v3
+        uses: actions/upload-artifact@v4
         with:
           name: prod-build
           path: |
@@ -182,7 +182,7 @@ jobs:
         uses: actions/checkout@v4
 
       - name: 💾 Download Production Build Artifact
-        uses: actions/download-artifact@v3
+        uses: actions/download-artifact@v4
         with:
           name: prod-build
           path: ./deploy

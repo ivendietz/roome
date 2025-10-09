@@ -108,6 +108,16 @@ jobs:
           php-version: '8.2'
           extensions: dom, curl, libxml, mbstring, zip
           tools: composer:v2
+      - name: 💾 Restore Composer Cache
+        uses: actions/cache@v4
+        with:
+          path: vendor
+          key: composer-${{ hashFiles('**/composer.lock') }}
+      - name: 💾 Restore NPM Cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.npm
+          key: node-${{ hashFiles('**/package-lock.json') }}
       - name: 💾 Install Composer Dependencies
         run: composer install --prefer-dist --no-progress --no-suggest --optimize-autoloader
       - name: 🔹 Cache Config, Routes, Views

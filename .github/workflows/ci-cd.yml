@@ -230,18 +230,6 @@ jobs:
       # Migrationen auf Prod DB
       - name: Run Production Migrations
         run: php artisan migrate --force
-        working-directory: ./deploy
-        env:
-          DB_CONNECTION: mysql
-          DB_HOST: ${{ secrets.PROD_DB_HOST }}
-          DB_PORT: ${{ secrets.PROD_DB_PORT }}
-          DB_DATABASE: ${{ secrets.PROD_DB_NAME }}
-          DB_USERNAME: ${{ secrets.PROD_DB_USER }}
-          DB_PASSWORD: ${{ secrets.PROD_DB_PASSWORD }}
-          APP_ENV: production
-          APP_KEY: ${{ secrets.APP_KEY }}
-          APP_DEBUG: false
-          APP_URL: ${{ secrets.APP_URL }}
 
       - name: 🚀 Deploy Simulation
         run: |

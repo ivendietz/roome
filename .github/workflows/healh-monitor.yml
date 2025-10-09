@@ -1,0 +1,45 @@
+name: App Health Monitor
+
+on:
+  #schedule:
+  #  - cron: '0 * * * *'
+  workflow_dispatch:
+
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Install curl (falls nicht vorhanden)
+        run: sudo apt-get update && sudo apt-get install -y curl
+
+      - name: Check App /up
+        id: health_check
+        run: |
+          APP_URL="https://example.com/up"
+          RETRIES=3
+          SLEEP_SECONDS=5
+          STATUS=0
+
+          for i in $(seq 1 $RETRIES); do
+            HTTP_CODE=$(curl -s -o /dev/null -w "%{http_code}" $APP_URL)
+            if [ "$HTTP_CODE" -eq 200 ]; then
+              echo "$(date '+%Y-%m-%d %H:%M:%S') - App is UP ✅"
+              STATUS=0
+              break
+            else
+              echo "$(date '+%Y-%m-%d %H:%M:%S') - Versuch $i: App DOWN ❌ (HTTP $HTTP_CODE)"
+              STATUS=1
+              sleep $SLEEP_SECONDS
+            fi
+          done
+
+          echo "::set-output name=status::$STATUS"
+          if [ $STATUS -eq 1 ]; then
+            exit 1
+          fi
+
+      - name: 💬 Notify on Failure
+        if: steps.health_check.outputs.status == '1'
+        run: |
+          echo "⚠️ App is down! Hier könnte eine Benachrichtigung per Webhook gesendet werden."

@@ -11,16 +11,19 @@ env:
 
 jobs:
   # ---------------------------
-  # Backend Tests
+  # Backend + Frontend Tests für PRs
   # ---------------------------
-  backend_tests:
-    name: Backend Tests
+  tests:
+    name: Run Tests
     runs-on: ubuntu-latest
 
     steps:
       - name: 📥 Checkout Code
         uses: actions/checkout@v4
 
+      # ---------------------------
+      # PHP & Composer Setup
+      # ---------------------------
       - name: ⚙️ Setup PHP
         uses: shivammathur/setup-php@v2
         with:
@@ -49,35 +52,12 @@ jobs:
       - name: 🔨 Run Migrations
         run: php artisan migrate --force
 
-      - name: 🧹 Run Laravel Pint
+      - name: 🧹 Laravel Pint (Code Linter)
         run: ./vendor/bin/pint --test
 
-      - name: 🚀 Start Vite Dev Server
-        run: npm run dev &
-
-      - name: 🧪 Run PHPUnit
-        run: vendor/bin/phpunit
-
-      - name: 🧪 Run PHPStan
-        run: vendor/bin/phpstan analyse
-
-      - name: 💾 Upload Composer Vendor Artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: composer-vendor
-          path: vendor
-
-  # ---------------------------
-  # Frontend Tests
-  # ---------------------------
-  frontend_tests:
-    name: Frontend Tests
-    runs-on: ubuntu-latest
-
-    steps:
-      - name: 📥 Checkout Code
-        uses: actions/checkout@v4
-
+      # ---------------------------
+      # Node.js & Frontend Setup für Feature-Tests
+      # ---------------------------
       - name: 🟢 Setup Node.js
         uses: actions/setup-node@v4
         with:
@@ -93,14 +73,18 @@ jobs:
       - name: 💾 Install NPM Dependencies
         run: npm ci
 
-      - name: 🧪 Run ESLint
-        run: npm run lint
+      # Start Vite Dev Server für Feature-Tests
+      - name: 🚀 Start Vite Dev Server
+        run: npm run dev &
 
-      - name: 💾 Upload Node Modules Artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: node-modules
-          path: node_modules
+      - name: 🧪 Run PHPUnit Tests
+        run: vendor/bin/phpunit
+
+      - name: 🧪 Run PHPStan
+        run: vendor/bin/phpstan analyse
+
+      - name: 💾 Run ESLint
+        run: npm run lint
 
   # ---------------------------
   # Production Build (nur bei Push auf main)
@@ -108,7 +92,7 @@ jobs:
   build_prod:
     name: Build Production
     runs-on: ubuntu-latest
-    needs: [backend_tests, frontend_tests]
+    needs: [tests]
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
 
     steps:
@@ -125,12 +109,6 @@ jobs:
           extensions: dom, curl, libxml, mbstring, zip
           tools: composer:v2
 
-      - name: 💾 Download Composer Artifact
-        uses: actions/download-artifact@v4
-        with:
-          name: composer-vendor
-          path: vendor
-
       - name: 💾 Install Composer Prod Dependencies
         run: composer install --prefer-dist --no-progress --no-suggest --optimize-autoloader
 
@@ -141,22 +119,18 @@ jobs:
           php artisan view:cache
 
       # ---------------------------
-      # Frontend Build
+      # Frontend Production Build
       # ---------------------------
       - name: 🟢 Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 'lts/*'
 
-      - name: 💾 Download Node Modules Artifact
-        uses: actions/download-artifact@v4
-        with:
-          name: node-modules
-          path: node_modules
+      - name: 💾 Install NPM Dependencies
+        run: npm ci
 
       - name: 🏗️ Build Frontend for Production
-        run: |
-          npm run build
+        run: npm run build
         env:
           NODE_ENV: production
 

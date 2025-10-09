@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import RoomCard from './atoms/RoomCard/RoomCard.vue';
-import type { RoomWithTeams } from "@/types/Room";
-import type { Team } from "@/types/Team";
-import {computed, ref} from "vue";
+import type {RoomWithTeams} from "@/types/Room";
+import type {Team} from "@/types/Team";
+import {computed} from "vue";
 import Layout from "@components/Layout/Layout.vue";
 import {useDialog} from "@components/Dialog/useDialog";
 import TeamChooseDialog from "./atoms/TeamChooseDialog.vue";
@@ -64,7 +64,7 @@ const openChooseTeamDialog = (room: RoomWithTeams) => {
 
             <!-- Custom Locations Section -->
             <div id="custom-rooms-section">
-                <h3 class="text-2xl font-semibold text-dark mb-4">Andere Lernorte</h3>
+                <h3 class="text-2xl font-semibold text-dark mb-4">Andere Lernort</h3>
                 <p v-if="!dashboardModus" class="text-gray-600 mb-4">Hier können Sie einen Ort eintragen, der nicht in der Liste enthalten ist (z.B. Mensa, Bibliothek).</p>
                 <div id="custom-rooms-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
 

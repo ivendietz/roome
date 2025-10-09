@@ -124,5 +124,6 @@ return [
     ],
 
     'master_admin_password' => env('MASTER_ADMIN_PASSWORD'),
+    'api_key' => env('API_SECRET_KEY'),
 
 ];

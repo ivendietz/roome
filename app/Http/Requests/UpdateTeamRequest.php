@@ -14,7 +14,7 @@ class UpdateTeamRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'name' => 'required|string|max:255|unique:teams,name,' . $this->route('team'),
+            'name' => 'required|string|max:255|unique:teams,name,'.$this->route('team'),
         ];
     }
 }

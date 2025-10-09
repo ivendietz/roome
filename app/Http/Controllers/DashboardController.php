@@ -5,7 +5,6 @@ namespace App\Http\Controllers;
 use App\Http\Requests\TeamRoomUpdateRequest;
 use App\Models\Room;
 use App\Models\Team;
-use Illuminate\Http\Request;
 use Inertia\Inertia;
 
 class DashboardController extends Controller
@@ -25,6 +24,7 @@ class DashboardController extends Controller
         $teamId = $request->validated('team_id');
         $team = Team::findOrFail($teamId);
         $team->update($request->validated());
+
         return Inertia::location(route('dashboard'));
     }
 
@@ -36,7 +36,7 @@ class DashboardController extends Controller
         return Inertia::render('RoomOverview', [
             'dashboardModus' => $isDashboardMode,
             'rooms' => $rooms,
-            'teams' => $teams
+            'teams' => $teams,
         ]);
     }
 }

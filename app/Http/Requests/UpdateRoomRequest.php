@@ -14,7 +14,7 @@ class UpdateRoomRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'name' => 'required|string|max:255|unique:rooms,name,' . $this->route('id'),
+            'name' => 'required|string|max:255|unique:rooms,name,'.$this->route('id'),
             'max_capacity' => 'integer|min:1',
             'is_active' => 'boolean',
             'can_set_custom_place' => 'boolean',

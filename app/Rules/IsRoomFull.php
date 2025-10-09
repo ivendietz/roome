@@ -16,12 +16,14 @@ class IsRoomFull implements ValidationRule
     public function validate(string $attribute, mixed $value, Closure $fail): void
     {
         $room = Room::find($value);
-        if (!$room) return;
+        if (! $room) {
+            return;
+        }
         $maxCapacity = $room->max_capacity;
         $currentTeamsCount = $room->teams()->count();
 
         if ($currentTeamsCount >= $maxCapacity) {
-            $fail('Der Raum "' . $room->name . '" hat seine maximale Kapazität von ' . $maxCapacity . ' Teams erreicht. Bitte wählen Sie einen anderen Raum.');
+            $fail('Der Raum "'.$room->name.'" hat seine maximale Kapazität von '.$maxCapacity.' Teams erreicht. Bitte wählen Sie einen anderen Raum.');
         }
 
     }

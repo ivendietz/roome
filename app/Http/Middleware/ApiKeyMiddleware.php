@@ -14,9 +14,9 @@ class ApiKeyMiddleware
 
         $providedKey = $request->header('X-API-KEY');
 
-        if (!$providedKey || $providedKey !== $secretKey) {
+        if (! $providedKey || $providedKey !== $secretKey) {
             return response()->json([
-                'message' => 'Unauthorized: Invalid or missing API key.'
+                'message' => 'Unauthorized: Invalid or missing API key.',
             ], 401);
         }
 

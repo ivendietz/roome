@@ -9,6 +9,7 @@ use App\Models\Room;
 
 /**
  * @authenticated
+ *
  * @header X-API-KEY required API key to access the endpoints
  */
 class RoomApiController extends Controller

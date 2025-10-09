@@ -11,6 +11,7 @@ use Illuminate\Http\Response;
 
 /**
  * @authenticated
+ *
  * @header X-API-KEY required API key to access the endpoints
  */
 class TeamApiController extends Controller

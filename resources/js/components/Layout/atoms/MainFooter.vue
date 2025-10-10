@@ -24,6 +24,7 @@ defineProps<{
       </Link>
       <a
         href="/docs"
+        target="_blank"
         class="text-sm text-primary/60 hover:text-primary/90 mr-2 sm:mr-4"
       >API Dokumentation</a>
     </div>

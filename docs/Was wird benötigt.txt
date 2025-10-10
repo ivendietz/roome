@@ -1,19 +1,12 @@
 Was wird benötigt?
 
 Pipeline Moscow:
-Testumgebung (Lokal reicht aus)
 Sequenzdiagramm
-Zwei Maßnahmen zur Qualitätssicherung (Eslint, PHP Stan, Prettier)
-lokale Entwicklungsumgebung und Produktivumgebung
-Die Software wird in der Produktivumgebung bereitgestellt
-Monitoring Script
 
 
 Entwicklung:
 Produktvision (Leon)
-Klassendiagramm oder Verteildiagramm
-Automatisierte Test 5x ingesamt 6
-API
+Klassendiagramm oder Verteildiagramm (Iven)
 
 Iterativer Softwarelebenszyklus:
 Rollen schriftlich Festhalten
@@ -23,9 +16,9 @@ Scrum im vergleich zu Wasserfall (Eine Folie)
 
 Open vs Closed:
 Alles
-Could Have (Dänemark Beispiel mit Windows) Beispiel SH -> 
+Could Have (Dänemark Beispiel mit Windows) Beispiel SH ->
 https://www.heise.de/news/Schleswig-Holsteins-E-Mail-Systeme-auf-Open-Source-umgestellt-10733720.html
-Mini Schwenk 
+Mini Schwenk
 Eine Folie
 
 

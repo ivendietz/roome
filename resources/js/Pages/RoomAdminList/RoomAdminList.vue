@@ -15,7 +15,7 @@ defineProps<{
     rooms: Room[],
 }>();
 const deleteRoom = (room: Room) => {
-    openDialog('Möchten Sie den Raum wirklich löschen?', RoomDeleteDialog, { room: room });
+    openDialog('Möchten Sie den Raum wirklich löschen?', RoomDeleteDialog, { room: room }, false);
 };
 
 const createRoom = () => {

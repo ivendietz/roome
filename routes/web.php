@@ -41,5 +41,6 @@ Route::prefix('admin/')
             });
             Route::post('create', [TeamController::class, 'store']);
             Route::delete('/delete/{id}', [TeamController::class, 'destroy']);
+            Route::delete('/reset', [TeamController::class, 'reset']);
         });
     });

@@ -8,6 +8,8 @@ import { router } from '@inertiajs/vue3';
 import {Link} from "@inertiajs/vue3";
 import {useDialog} from "@components/Dialog/useDialog";
 import TeamDeleteDialog from "./TeamDeleteDialog.vue";
+import ResetIcon from "@components/icons/ResetIcon.vue";
+import AdminResetRoomsDialog from "@/Pages/TeamAdminList/AdminResetRoomsDialog.vue";
 
 const { openDialog } = useDialog();
 
@@ -15,7 +17,7 @@ defineProps<{
     teams: TeamWithRoom[],
 }>();
 const deleteTeam = (team: TeamWithRoom) => {
-    openDialog('Möchten Sie das Team wirklich löschen?', TeamDeleteDialog, { team: team });
+    openDialog('Möchten Sie das Team wirklich löschen?', TeamDeleteDialog, { team: team }, false);
 };
 
 const getRoomLabel = (team: TeamWithRoom) => {
@@ -34,34 +36,53 @@ const getRoomLabel = (team: TeamWithRoom) => {
 const createRoom = () => {
     router.get('/admin/team/create');
 };
+
+const resetRoomes = () => {
+    openDialog('Möchten Sie wirklich die Räume der Teams zurücksetzen?', AdminResetRoomsDialog, {}, false)
+};
 </script>
 <template>
   <Layout
     page-titel="Teams verwalten"
     is-admin
   >
-    <div
-      class="max-w-4xl mx-auto mb-6 px-4 sm:px-6 lg:px-8
-            flex flex-col sm:flex-row justify-between items-start sm:items-center"
-    >
-      <div>
-        <h2 class="text-3xl font-bold text-dark">
-          Teams verwalten
-        </h2>
-      </div>
+      <div
+          class="max-w-4xl mx-auto mb-6 px-4 sm:px-6 lg:px-8
+        flex justify-between items-center"
+      >
+          <div>
+              <h2 class="text-3xl font-bold text-dark">
+                  Teams verwalten
+              </h2>
+          </div>
 
-      <div class="mt-4 sm:mt-0">
-        <RButton
-          class="w-full sm:w-auto py-2"
-          type="button"
-          color="primary"
-          :icon="PlusIcon"
-          @click="createRoom"
-        >
-          Team hinzufügen
-        </RButton>
+          <div class="flex flex-col sm:flex-row space-y-2 sm:space-y-0 sm:space-x-3 mt-4 sm:mt-0">
+
+              <div>
+                  <RButton
+                      class="w-full sm:w-auto py-2"
+                      type="button"
+                      color="full"
+                      :icon="ResetIcon"
+                      @click="resetRoomes"
+                  >
+                      Räume zurücksetzen
+                  </RButton>
+              </div>
+
+              <div>
+                  <RButton
+                      class="w-full sm:w-auto py-2"
+                      type="button"
+                      color="primary"
+                      :icon="PlusIcon"
+                      @click="createRoom"
+                  >
+                      Team hinzufügen
+                  </RButton>
+              </div>
+          </div>
       </div>
-    </div>
 
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="bg-white shadow-xl rounded-xl overflow-x-auto">

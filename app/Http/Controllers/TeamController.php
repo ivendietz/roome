@@ -5,6 +5,8 @@ namespace App\Http\Controllers;
 use App\Http\Requests\CreateTeamRequest;
 use App\Http\Requests\UpdateTeamRequest;
 use App\Models\Team;
+use Artisan;
+use Illuminate\Console\Command;
 use Inertia\Inertia;
 
 class TeamController extends Controller
@@ -48,5 +50,10 @@ class TeamController extends Controller
         $room->delete();
 
         return Inertia::location(route('team.index'));
+    }
+
+    public function reset(): void
+    {
+        Artisan::call('rooms:reset');
     }
 }

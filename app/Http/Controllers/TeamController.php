@@ -6,7 +6,6 @@ use App\Http\Requests\CreateTeamRequest;
 use App\Http\Requests\UpdateTeamRequest;
 use App\Models\Team;
 use Artisan;
-use Illuminate\Console\Command;
 use Inertia\Inertia;
 
 class TeamController extends Controller

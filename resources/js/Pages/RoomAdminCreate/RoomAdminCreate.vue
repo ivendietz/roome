@@ -22,7 +22,7 @@ const updateRoom = () => {
         preserveScroll: true,
         preserveState: true,
         onSuccess: () => {
-            openSuccessDialog("Das Team wurde erfolgreich erstelltt.");
+            openSuccessDialog("Das Team wurde erfolgreich erstellt.");
         },
     });
 };

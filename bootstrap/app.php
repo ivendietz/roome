@@ -13,7 +13,6 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withSchedule(function ($schedule) {
-        // Hier kannst du deine geplanten Commands eintragen
         $schedule->command('rooms:reset')->dailyAt('23:00');
     })
     ->withMiddleware(function (Middleware $middleware) {
@@ -25,7 +24,7 @@ return Application::configure(basePath: dirname(__DIR__))
             \App\Http\Middleware\ApiKeyMiddleware::class,
         ]);
         $middleware->alias([
-            'master.auth' => MasterPasswordCheck::class, // <-- Ihr Alias
+            'master.auth' => MasterPasswordCheck::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions) {

@@ -21,10 +21,10 @@ class IsRoomFull implements ValidationRule
         }
         $maxCapacity = $room->max_capacity;
         $currentTeamsCount = $room->teams()->count();
-
         if ($currentTeamsCount >= $maxCapacity) {
             $fail('Der Raum "'.$room->name.'" hat seine maximale Kapazität von '.$maxCapacity.' Teams erreicht. Bitte wählen Sie einen anderen Raum.');
         }
+
 
     }
 }

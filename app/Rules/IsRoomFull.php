@@ -25,6 +25,5 @@ class IsRoomFull implements ValidationRule
             $fail('Der Raum "'.$room->name.'" hat seine maximale Kapazität von '.$maxCapacity.' Teams erreicht. Bitte wählen Sie einen anderen Raum.');
         }
 
-
     }
 }

@@ -1,6 +1,6 @@
 Roome - Sequenzdiagramm des Entwicklungs-Flows
 Dieses Diagramm visualisiert den lokalen Interaktionsfluss der Anwendung Roome (Laravel/Vue/Inertia.js), gestartet mit npm run dev.
-
+```mermaid
 sequenceDiagram
     title Lokaler Entwicklungs-Flow (npm run dev) 🚀
     participant Dev as Entwickler
@@ -45,3 +45,4 @@ sequenceDiagram
     Dev->>Vite: Vue/JS/CSS-Datei ändern
     Vite-->>Browser: Sende Hot-Update-Signal
     Note over Browser: Automatische Aktualisierung des Frontends
+```

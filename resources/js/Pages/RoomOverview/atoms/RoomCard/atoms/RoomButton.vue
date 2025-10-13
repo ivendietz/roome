@@ -7,7 +7,7 @@ const props = defineProps<{
 }>();
 
 const emit = defineEmits<{
-    (e: 'click'): void
+    (_e: 'click'): void
 }>()
 
 const isFull = computed(() => {
@@ -19,11 +19,21 @@ const freeSpots = computed(() => {
 </script>
 
 <template>
-    <button v-if="isFull" disabled class="w-full bg-gray-300 text-dark font-semibold py-2 px-4 rounded-lg cursor-not-allowed">
-        Kapazität erreicht
-    </button>
-    <button v-else class="w-full cursor-pointer bg-primary text-white font-semibold py-2 px-4 rounded-lg hover:bg-primary/90 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary" @click="emit('click')">
-        Team eintragen
-        <template v-if="max !== -1">({{freeSpots}} Plätze frei)</template>
-    </button>
+  <button
+    v-if="isFull"
+    disabled
+    class="w-full bg-gray-300 text-dark font-semibold py-2 px-4 rounded-lg cursor-not-allowed"
+  >
+    Kapazität erreicht
+  </button>
+  <button
+    v-else
+    class="w-full cursor-pointer bg-primary text-white font-semibold py-2 px-4 rounded-lg hover:bg-primary/90 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary"
+    @click="emit('click')"
+  >
+    Team eintragen
+    <template v-if="max !== -1">
+      ({{ freeSpots }} Plätze frei)
+    </template>
+  </button>
 </template>

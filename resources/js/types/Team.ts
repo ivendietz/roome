@@ -1,4 +1,4 @@
-import {Room} from "@/types/Room";
+import type {Room} from "@/types/Room";
 
 export type Team = {
     id: number;

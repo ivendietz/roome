@@ -1,4 +1,5 @@
-import { shallowRef, type Component } from "vue";
+import {type Component, shallowRef} from "vue";
+import SuccessDialog from "@components/Dialog/atoms/SuccessDialog.vue";
 
 const isOpen = shallowRef(false);
 const closeOnBackdropClick = shallowRef(true);
@@ -24,6 +25,10 @@ export function useDialog() {
         dialogProps.value = {};
     }
 
+    const openSuccessDialog = (message: string) => {
+        openDialog("Erfolgreich!", SuccessDialog, { 'message': message }, true);
+    }
+
     return {
         openDialog,
         closeDialog,
@@ -31,7 +36,8 @@ export function useDialog() {
         isOpen,
         dialogTitle,
         dialogContent,
-        dialogProps
+        dialogProps,
+        openSuccessDialog
     }
 
 

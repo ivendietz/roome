@@ -2,8 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\CreateRoomRequest;
+use App\Http\Requests\UpdateRoomRequest;
 use App\Models\Room;
-use Illuminate\Http\Request;
 use Inertia\Inertia;
 
 class RoomController extends Controller
@@ -15,8 +16,9 @@ class RoomController extends Controller
         ]);
     }
 
-    public function store(Request $request)
+    public function store(CreateRoomRequest $request)
     {
+        $request->validated();
         Room::create($request->all());
 
         return Inertia::location(route('room.index'));
@@ -29,8 +31,9 @@ class RoomController extends Controller
         return Inertia::render('RoomAdminEdit', ['room' => $room]);
     }
 
-    public function update(Request $request, int $id)
+    public function update(UpdateRoomRequest $request, int $id)
     {
+        $request->validated();
         $room = Room::findOrFail($id);
         $room->update($request->all());
 

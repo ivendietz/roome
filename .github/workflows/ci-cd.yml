@@ -1,114 +1,208 @@
 name: CI/CD Pipeline Laravel Inertia Vue
 
-# Trigger der Pipeline
 on:
   push:
-    # Führt bei Pushes auf dem 'main' Branch aus
     branches: [ main ]
   pull_request:
-    # Führt bei Pull Requests, die auf 'main' abzielen, aus
     branches: [ main ]
 
-# Umgebungsvariablen für die CI-Datenbank
 env:
-  # Konfiguriert einen MySQL-Dienst für die Tests
   DB_CONNECTION: sqlite
-  # Erstellt eine In-Memory SQLite-Datenbank für schnelle Tests.
-  # Alternativ könnten Sie MySQL verwenden (siehe Hinweise unten).
 
 jobs:
-  build_and_test:
-    name: Build & Test (Laravel & Vue)
+  backend_tests:
+    name: Backend Tests
     runs-on: ubuntu-latest
-
-    # Definiert Dienste, die im Job verfügbar sein sollen (hier: optional MySQL)
-    # services:
-    #   mysql:
-    #     image: mysql:8.0
-    #     env:
-    #       MYSQL_ROOT_PASSWORD: ${{ secrets.DB_PASSWORD_CI }}
-    #       MYSQL_DATABASE: test_db
-    #       MYSQL_USER: test_user
-    #       MYSQL_PASSWORD: ${{ secrets.DB_PASSWORD_CI }}
-    #     ports:
-    #       - 3306:3306
-    #     options: --health-cmd="mysqladmin ping" --health-interval=10s --health-timeout=5s --health-retries=10
-
     steps:
-      - name: 📥 Code Checkout
+      - name: Checkout Code
         uses: actions/checkout@v4
 
-      # ---------------------------
-      # PHP & Composer Setup
-      # ---------------------------
-      - name: ⚙️ Setup PHP
+      - name: Setup PHP
         uses: shivammathur/setup-php@v2
         with:
           php-version: '8.2'
-          extensions: dom, curl, libxml, mbstring, zip, pdo_sqlite # Wichtige Laravel-Erweiterungen. pdo_sqlite für In-Memory DB.
-          coverage: none # Keine Code-Coverage-Tools für diesen einfachen Fall
+          extensions: dom, curl, libxml, mbstring, zip, pdo_sqlite
           tools: composer:v2
 
-      - name: 📦 Composer Cache
+      - name: Restore Composer Cache
         uses: actions/cache@v4
         with:
           path: vendor
-          key: ${{ runner.os }}-composer-${{ hashFiles('**/composer.lock') }}
-          restore-keys: ${{ runner.os }}-composer-
+          key: composer-${{ hashFiles('**/composer.lock') }}
+          restore-keys: composer-
 
-      - name: 💾 Install Composer Dependencies
+      - name: Install Composer Dependencies
         run: composer install --prefer-dist --no-progress --no-suggest
 
-      # ---------------------------
-      # Node.js & NPM Setup
-      # ---------------------------
-      - name: 🟢 Setup Node.js (LTS)
-        uses: actions/setup-node@v4
-        with:
-          node-version: 'lts/*' # Empfohlene LTS-Version
-
-      - name: 📦 NPM Cache
-        uses: actions/cache@v4
-        with:
-          path: ~/.npm
-          key: ${{ runner.os }}-node-${{ hashFiles('**/package-lock.json') }}
-          restore-keys: ${{ runner.os }}-node-
-
-      - name: 💾 Install NPM Dependencies
-        run: npm ci # 'npm ci' ist schneller und besser für CI/CD
-
-      # ---------------------------
-      # Laravel App Vorbereitung
-      # ---------------------------
-      - name: 🔑 Generiere Application Key & Environment
+      - name: Generate .env & App Key
         run: |
-          # Erstellt ein .env File für die CI (nimmt das DB_CONNECTION: sqlite von oben)
           php -r "file_exists('.env') || copy('.env.example', '.env');"
           php artisan key:generate
 
-      # *** WICHTIGE HINZUFÜGUNG: Erstellen der Datenbankdatei für SQLite ***
-      - name: 💾 Erstelle SQLite-DB-Datei
+      - name: Create SQLite DB
         run: touch database/database.sqlite
 
-      # ---------------------------
-      # Code Quality & Tests (CI)
-      # ---------------------------
-      - name: 🧹 Laravel Pint (Code Linter)
-        run: ./vendor/bin/pint --test
-
-      # *** WICHTIGE HINZUFÜGUNG: Migrations-Schritt muss VOR PHPUnit stehen ***
-      - name: 🔨 Führe DB-Migrationen aus
-        # Der Befehl muss hier ausgeführt werden, um die Tabellen für die Tests zu erstellen.
+      - name: Run Migrations
         run: php artisan migrate --force
 
-      # ---------------------------
-      # Frontend Build (CD)
-      # ---------------------------
-      - name: 🏗️ Baue produktionsfertiges Frontend (Vite/Vue)
+      - name: Laravel Pint
+        run: ./vendor/bin/pint --test
+
+      - name: Run PHPUnit (Unit)
+        run: vendor/bin/phpunit --testsuite=Unit
+
+      - name: Run PHPStan
+        run: vendor/bin/phpstan analyse
+
+      - name: Save NPM Cache
+        uses: actions/cache@v4
+        with:
+          path: vendor
+          key: composer-${{ hashFiles('**/composer.lock') }}
+
+  frontend_tests:
+    name: Frontend Tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 'lts/*'
+
+      - name: Restore NPM Cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.npm
+            node_modules
+          key: node-${{ hashFiles('**/package-lock.json') }}
+          restore-keys: node-
+
+      - name: Install NPM Dependencies
+        run: npm ci
+
+      - name: Run ESLint
+        run: npm run lint
+
+      - name: Save NPM Cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.npm
+            node_modules
+          key: node-${{ hashFiles('**/package-lock.json') }}
+
+  feature_tests:
+    name: Feature Tests
+    runs-on: ubuntu-latest
+    needs: [backend_tests, frontend_tests]
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          extensions: dom, curl, libxml, mbstring, zip, pdo_sqlite
+          tools: composer:v2
+
+      - name: Restore Composer Cache
+        uses: actions/cache@v4
+        with:
+          path: vendor
+          key: composer-${{ hashFiles('**/composer.lock') }}
+          restore-keys: composer-
+
+      - name: Install Composer Dependencies
+        run: composer install --prefer-dist --no-progress --no-suggest
+
+      - name: Generate .env & App Key
+        run: |
+          php -r "file_exists('.env') || copy('.env.example', '.env');"
+          php artisan key:generate
+
+      - name: Create SQLite DB
+        run: touch database/database.sqlite
+
+      - name: Run Migrations
+        run: php artisan migrate --force
+
+      - name: Restore NPM Cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.npm
+            node_modules
+          key: node-${{ hashFiles('**/package-lock.json') }}
+          restore-keys: node-
+
+      - name: Build Frontend for Tests
+        run: npm ci && npm run build
+        env:
+          NODE_ENV: development
+
+      - name: Run Feature Tests
+        run: vendor/bin/phpunit --testsuite=Feature
+
+  build_and_deploy:
+    name: 🚀 Build & Deploy
+    runs-on: ubuntu-latest
+    needs: [feature_tests]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          extensions: dom, curl, libxml, mbstring, zip
+          tools: composer:v2
+
+      - name: Restore Composer Cache
+        uses: actions/cache@v4
+        with:
+          path: vendor
+          key: composer-${{ hashFiles('**/composer.lock') }}
+          restore-keys: composer-
+
+      - name: Restore NPM Cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.npm
+            node_modules
+          key: node-${{ hashFiles('**/package-lock.json') }}
+          restore-keys: node-
+
+      - name: Install Composer Dependencies
+        run: composer install --prefer-dist --no-progress --no-suggest --optimize-autoloader
+
+      - name: Cache Config, Routes, Views
+        run: |
+          php artisan config:cache
+          php artisan route:cache
+          php artisan view:cache
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 'lts/*'
+
+      - name: Install NPM Dependencies
+        run: npm ci
+
+      - name: Build Frontend for Production
         run: npm run build
         env:
-          NODE_ENV: production # Stellt sicher, dass Vite den Prod-Build ausführt
+          NODE_ENV: production
 
-      - name: 🧪 Führe Unit & Feature Tests (PHPUnit) aus
-        run: vendor/bin/phpunit
-
+      - name: Deploy Simulation
+        run: |
+          echo "Deploy erfolgreich! 🚀"
+          echo "Production-Build ist bereit"
